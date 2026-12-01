@@ -69,7 +69,7 @@ export default function Testimonials() {
       {/* Hero */}
       <section className="py-20 lg:py-28 bg-[#0e319a]">
         <div className="container text-center">
-          <p className="text-sm font-semibold text-[#f97316] uppercase tracking-wider mb-3">Verified Google Reviews</p>
+          <p className="text-sm font-semibold text-white uppercase tracking-wider mb-3">Verified Google Reviews</p>
           <h1 className="font-heading text-4xl sm:text-5xl font-extrabold text-white mb-5">
             What Our Clients Say
           </h1>

@@ -127,6 +127,14 @@ export default function ClientPortal() {
               >
                 Open Signage Portal <ExternalLink className="w-3.5 h-3.5" />
               </a>
+              <a
+                href="https://signs.youneedled.com/login"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-flex items-center gap-2 px-5 py-2.5 border border-[#0e319a] text-[#0e319a] text-sm font-semibold rounded-lg hover:bg-blue-50 transition-colors"
+              >
+                Sign in to signs.youneedled.com <ExternalLink className="w-3.5 h-3.5" />
+              </a>
             </div>
 
             {/* Phone System */}

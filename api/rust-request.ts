@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { cfg, sbHeaders } from "./rust-common";
+import { cfg, sbHeaders } from "./rust-common.js";
 
 // PC side: create a pending install request and return its id (shown as a QR code).
 export default async function handler(req: VercelRequest, res: VercelResponse) {

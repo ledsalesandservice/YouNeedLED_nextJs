@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { cfg, sbHeaders, UUID, requireApprovedUser } from "./rust-common";
+import { cfg, sbHeaders, UUID, requireApprovedUser } from "./rust-common.js";
 
 // Phone side: an approved signed-in user approves a pending request from the QR code.
 export default async function handler(req: VercelRequest, res: VercelResponse) {

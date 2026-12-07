@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { cfg, sbHeaders, UUID } from "./rust-common";
+import { cfg, sbHeaders, UUID } from "./rust-common.js";
 
 // PC side: polled until approved. The first approved poll gets a 5-minute download link and marks the request used.
 export default async function handler(req: VercelRequest, res: VercelResponse) {

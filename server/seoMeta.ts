@@ -162,6 +162,14 @@ const STATIC_META: Record<string, PageMeta> = {
     title: `Client Portal | ${SUFFIX}`,
     description: `Access the You Need L.E.D. client portal to view your system status, service history, and account information. Call ${PHONE} for support.`,
   },
+  "/rust": {
+    title: `Remote Support Installer | ${SUFFIX}`,
+    description: `Download the You Need L.E.D. remote support installer for your computer.`,
+  },
+  "/rust/approve": {
+    title: `Approve Installer Download | ${SUFFIX}`,
+    description: `Approve the remote support installer download from your phone.`,
+  },
   "/support": {
     title: `Remote Support | ${SUFFIX}`,
     description: `Download the You Need L.E.D. remote support tool so our technicians can connect to your system and help. NJ DCA Licensed. Call ${PHONE}.`,

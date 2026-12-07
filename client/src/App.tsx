@@ -22,6 +22,8 @@ const Blog              = lazy(() => import("./pages/Blog"));
 const BlogPost          = lazy(() => import("./pages/BlogPost"));
 const FAQ               = lazy(() => import("./pages/FAQ"));
 const ClientPortal      = lazy(() => import("./pages/ClientPortal"));
+const RustDownload      = lazy(() => import("./pages/RustDownload"));
+const RustApprove       = lazy(() => import("./pages/RustApprove"));
 const NotFound          = lazy(() => import("./pages/NotFound"));
 const TermsOfService    = lazy(() => import("./pages/TermsOfService"));
 const PrivacyPolicy     = lazy(() => import("./pages/PrivacyPolicy"));
@@ -99,6 +101,8 @@ function Router() {
         <Route path="/faq" component={FAQ} />
         <Route path="/support" component={Support} />
         <Route path="/client-portal" component={ClientPortal} />
+        <Route path="/rust" component={RustDownload} />
+        <Route path="/rust/approve" component={RustApprove} />
         <Route path="/services/video-surveillance" component={VideoSurveillance} />
         <Route path="/services/access-control" component={AccessControl} />
         <Route path="/services/fire-alarm-systems" component={FireAlarm} />

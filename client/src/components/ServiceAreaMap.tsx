@@ -21,7 +21,6 @@ const SERVICE_LOCATIONS: ServiceLocation[] = [
   {town:"Northfield",state:"NJ",service:"Fire Alarm"},
   {town:"Egg Harbor Township",state:"NJ",service:"CCTV"},
   {town:"Cherry Hill",state:"NJ",service:"Access Control"},
-  {town:"Egg Harbor Township",state:"NJ",service:"Fire Alarm"},
   {town:"Pleasantville",state:"NJ",service:"Low Voltage"},
   {town:"Atlantic City",state:"NJ",service:"Fire Alarm"},
   {town:"Galloway",state:"NJ",service:"CCTV"},

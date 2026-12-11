@@ -89,6 +89,7 @@ const REDIRECTS: Record<string, string> = {
   "/services/sound-systems": "/services/voip",
   // VoIP pillar page consolidation
   "/services/hosted-pbx": "/services/business-phone-systems-south-jersey",
+  "/services/senior-care-wellness": "/services",
   "/services/pbx-voip": "/services/business-phone-systems-south-jersey",
   "/locations/burlington-county": "/locations/burlington-county-nj",
   "/locations/atlantic-county": "/locations/atlantic-county-nj",

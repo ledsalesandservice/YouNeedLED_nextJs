@@ -196,6 +196,11 @@
       "statusCode": 301
     },
     {
+      "source": "/services/senior-care-wellness",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
       "source": "/client-login",
       "destination": "/client-portal",
       "statusCode": 301

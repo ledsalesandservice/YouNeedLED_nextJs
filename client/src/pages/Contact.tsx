@@ -1,3 +1,4 @@
+import { GOOGLE_RATING, GOOGLE_REVIEWS_TEXT } from "@/lib/business";
 /*
  * Contact Page — YouNeedLED
  */
@@ -182,6 +183,9 @@ export default function Contact() {
                     <p className="text-sm text-slate-700">{SITE.hours.weekday}</p>
                     <p className="text-sm text-slate-700">{SITE.hours.saturday}</p>
                     <p className="text-sm text-slate-700">{SITE.hours.sunday}</p>
+                    <p className="text-sm font-semibold text-[#0e319a] mt-2">
+                      {GOOGLE_RATING}★ · {GOOGLE_REVIEWS_TEXT}
+                    </p>
                   </div>
                 </div>
               </div>

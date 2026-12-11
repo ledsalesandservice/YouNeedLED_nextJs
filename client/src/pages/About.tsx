@@ -92,7 +92,7 @@ export default function About() {
                 {[
                   { icon: <Users className="w-6 h-6" />, stat: "500+", label: "Clients Served" },
                   { icon: <Clock className="w-6 h-6" />, stat: String(YEARS_EXPERIENCE), label: "Years Experience" },
-                  { icon: <Shield className="w-6 h-6" />, stat: `${GOOGLE_RATING}★`, label: "Google Rating" },
+                  { icon: <Shield className="w-6 h-6" />, stat: `${GOOGLE_RATING}★`, label: `${GOOGLE_REVIEWS_TEXT}` },
                 ].map((s) => (
                   <div key={s.label} className="p-5 bg-slate-50 rounded-xl text-center">
                     <div className="w-10 h-10 rounded-lg bg-[#0e319a]/10 flex items-center justify-center text-[#0e319a] mx-auto mb-3">

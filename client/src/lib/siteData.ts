@@ -161,12 +161,6 @@ export const SERVICES = [
     href: "/services/digital-signage",
     icon: "Monitor",
   },
-  {
-    title: "Senior Care & Wellness Monitoring",
-    description: "Proactive home wellness monitoring for seniors — non-intrusive sensors, fall detection, and Wellcam video check-ins so loved ones can age in place safely.",
-    href: "/services/senior-care-wellness",
-    icon: "HeartPulse",
-  },
 ];
 
 export const SERVICE_AREAS = {

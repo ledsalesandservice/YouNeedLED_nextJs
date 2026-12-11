@@ -352,7 +352,7 @@ export default function Home() {
           </div>
           <StaggerContainer className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-14">
             {[
-              { icon: <Award className="w-7 h-7" />, stat: `${YEARS_EXPERIENCE}+ Years`, label: "Years Experience", desc: "Derek's hands-on industry expertise since 1992" },
+              { icon: <Award className="w-7 h-7" />, stat: `${YEARS_EXPERIENCE}+`, label: "Years Experience", desc: "Derek's hands-on industry expertise since 1992" },
               { icon: <Clock className="w-7 h-7" />, stat: "24/7", count: null, suffix: "", label: "Support Available", desc: "Round-the-clock emergency response" },
               { icon: <Users className="w-7 h-7" />, stat: "500+", label: "Satisfied Clients", desc: "500+ Satisfied Clients across the tri-state area" },
               { icon: <Shield className="w-7 h-7" />, stat: "NJ DCA", count: null, suffix: "", label: "Licensed", desc: "Fully licensed and insured contractor" },

@@ -5,7 +5,10 @@
   "framework": null,
   "functions": {
     "api/index.ts": {
-      "includeFiles": "dist/public/index.html"
+      "includeFiles": [
+        "dist/public/index.html",
+        "dist/public/shell.html"
+      ]
     }
   },
   "headers": [
@@ -134,10 +137,6 @@
     }
   ],
   "rewrites": [
-    {
-      "source": "/",
-      "destination": "/prerender/home.html"
-    },
     {
       "source": "/review",
       "destination": "/review/index.html"

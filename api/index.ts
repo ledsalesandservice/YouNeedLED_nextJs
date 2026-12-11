@@ -153,7 +153,13 @@ app.get("*", (req: Request, res: Response) => {
     }
   }
   const known = isKnownPath(req.path);
-  const injected = injectMeta(html, req.path, !known);
+  let injected: string;
+  try {
+    injected = injectMeta(html, req.path, !known);
+  } catch {
+    // Never 500 a page because meta injection failed — send the shell as-is.
+    injected = html;
+  }
   res.setHeader("Content-Type", "text/html; charset=utf-8");
   res.status(known ? 200 : 404).send(injected);
 });

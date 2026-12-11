@@ -8,6 +8,7 @@
 import ServicePageLayout from "@/components/ServicePageLayout";
 import { IMAGES, SITE } from "@/lib/siteData";
 import SEOHead from "@/components/SEOHead";
+import { YEARS_EXPERIENCE_TEXT } from "@/lib/business";
 import {
   Monitor,
   Utensils,
@@ -177,7 +178,7 @@ export default function DigitalSignage() {
         "@type": "Service",
         name: "Digital Signage Installation",
         description: "Cloud-managed digital signage solutions for restaurants, retail, healthcare, education, hospitality, and offices in South Jersey. 50+ widgets, touchscreen kiosk, queue management, wayfinding, and AI-powered content. Professional installation and setup by NJ DCA Licensed technology experts.",
-        provider: { "@type": "LocalBusiness", name: SITE.name, url: SITE.url, telephone: SITE.phone },
+        provider: { "@id": `${SITE.url}/#organization` },
         areaServed: ["South Jersey", "Cherry Hill NJ", "Voorhees NJ", "Egg Harbor Township NJ", "Atlantic City NJ"],
         serviceType: "Digital Signage Installation",
         url: `${SITE.url}/services/digital-signage`,
@@ -280,7 +281,7 @@ export default function DigitalSignage() {
           },
           {
             q: "How long has You Need L.E.D. been installing digital signage?",
-            a: "We have been designing and installing LED digital signage and video walls in South Jersey since 2010. Owner Derek brings 15+ years of industry experience to every project. We are NJ DCA Licensed (#34BF00056900), fully insured, and have completed signage projects for 500+ satisfied commercial clients.",
+            a: `We have been designing and installing LED digital signage and video walls in South Jersey since 2010. Owner Derek brings ${YEARS_EXPERIENCE_TEXT} of industry experience to every project. We are NJ DCA Licensed (#34BF00056900), fully insured, and have completed signage projects for 500+ satisfied commercial clients.`,
           },
         ]}
         relatedServices={[
@@ -559,7 +560,7 @@ export default function DigitalSignage() {
                 },
                 {
                   title: "NJ DCA Licensed & Insured",
-                  body: "With 15+ years of industry experience and NJ DCA License #34BF00056900, we bring the same professionalism to digital signage that we bring to every security and technology project.",
+                  body: `With ${YEARS_EXPERIENCE_TEXT} of industry experience and NJ DCA License #34BF00056900, we bring the same professionalism to digital signage that we bring to every security and technology project.`,
                 },
                 {
                   title: "Local Support You Can Call",

@@ -89,7 +89,7 @@ export default function Support() {
         <div className="mt-10 bg-gray-50 rounded-xl p-6 text-center text-gray-700">
           <p className="mb-2">
             Questions? Call us at{" "}
-            <a href="tel:6093350123" className="text-[#0e319a] font-semibold">
+            <a href="tel:+16093350123" className="text-[#0e319a] font-semibold">
               (609) 335-0123
             </a>{" "}
             or email{" "}

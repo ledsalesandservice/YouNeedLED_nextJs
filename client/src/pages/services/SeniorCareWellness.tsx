@@ -77,7 +77,7 @@ export default function SeniorCareWellness() {
       "@type": "Service",
       name: "Senior Care & Wellness Monitoring",
       description: "Proactive home wellness monitoring for seniors — non-intrusive activity sensors, fall detection, one-touch video check-ins, and smart home automation so loved ones can age in place safely in South Jersey.",
-      provider: { "@type": "LocalBusiness", name: SITE.name, url: SITE.url, telephone: SITE.phone },
+      provider: { "@id": `${SITE.url}/#organization` },
       areaServed: ["South Jersey", "Atlantic County NJ", "Cape May County NJ", "Camden County NJ", "Burlington County NJ"],
       serviceType: "Senior Care Monitoring",
       url: `${SITE.url}/services/senior-care-wellness`,

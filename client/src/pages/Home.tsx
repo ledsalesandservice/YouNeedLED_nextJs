@@ -15,9 +15,75 @@ import {
   Bot, PhoneOff, CalendarCheck, UserCheck, Zap, CheckCircle2,
   MapPin, ChevronRight, Youtube
 } from "lucide-react";
-import { useState } from "react";
-import { FadeIn, StaggerContainer, StaggerItem, HeroAnimate, CountUp } from "@/components/animations";
+import { useEffect, useState } from "react";
+import { FadeIn, StaggerContainer, StaggerItem, HeroAnimate } from "@/components/animations";
 import ServiceAreaMap from "@/components/ServiceAreaMap";
+
+// Derek has been licensed and installing systems since 1992 (18 years at another
+// company before founding You Need LED in 2010). Years of experience is computed
+// from that licensing year so nobody has to bump it every January.
+export const LICENSE_YEAR = 1992;
+export const YEARS_EXPERIENCE = new Date().getFullYear() - LICENSE_YEAR;
+
+// Towns that must always render in the "Serving the Tri-State Area" chip row.
+// Merged with the shared SERVICE_AREAS list and deduped below, so this can never
+// produce a duplicated chip even if the shared data repeats a town.
+const FEATURED_NJ_TOWNS = [
+  "Cherry Hill",
+  "Mount Laurel",
+  "Voorhees",
+  "Wildwood",
+  "Long Beach Island",
+  "Egg Harbor Township",
+];
+
+/*
+ * SSR-safe stat counter. The initial state (and therefore the server-rendered
+ * text) is the FINAL value, so crawlers and no-JS visitors never see "0" or "0+".
+ * On mount it counts up from 0 — but only when the visitor has NOT asked for
+ * reduced motion.
+ */
+function StatCount({ value, suffix = "" }: { value: number; suffix?: string }) {
+  const [display, setDisplay] = useState(() => `${value}${suffix}`);
+
+  useEffect(() => {
+    const final = `${value}${suffix}`;
+    const reduceMotion =
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (reduceMotion) {
+      setDisplay(final);
+      return;
+    }
+
+    const duration = 1200;
+    let frame = 0;
+    let start: number | null = null;
+
+    const tick = (now: number) => {
+      if (start === null) start = now;
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setDisplay(`${Math.round(value * eased)}${suffix}`);
+      if (progress < 1) frame = requestAnimationFrame(tick);
+      else setDisplay(final);
+    };
+
+    // Safety net: rAF stalls in background/hidden tabs, so always settle on the
+    // real number even if the animation never runs.
+    const guard = window.setTimeout(() => setDisplay(final), duration + 400);
+
+    frame = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.clearTimeout(guard);
+    };
+  }, [value, suffix]);
+
+  return <>{display}</>;
+}
 
 const iconMap: Record<string, React.ReactNode> = {
   Camera: <Camera className="w-6 h-6" />,
@@ -54,6 +120,14 @@ export default function Home() {
     { key: "centralJersey", label: "Central Jersey" },
     { key: "jerseyShore", label: "Jersey Shore" },
   ];
+
+  // Chip list for the active county, deduped so no municipality can render twice.
+  const activeTowns = Array.from(
+    new Set([
+      ...((SERVICE_AREAS.newJersey as Record<string, string[]>)[activeCounty] ?? []),
+      ...(activeCounty === "southJersey" ? FEATURED_NJ_TOWNS : []),
+    ]),
+  );
 
   return (
     <>
@@ -234,7 +308,7 @@ export default function Home() {
           <div className="text-center max-w-2xl mx-auto mb-14">
             <p className="text-sm font-semibold text-[#c2410c] uppercase tracking-wider mb-3">Real Reviews from Real Clients</p>
             <h2 className="font-heading text-3xl sm:text-4xl font-bold text-slate-900 mb-5">
-              Trusted by 500+ South Jersey Businesses
+              Trusted by 500+ Satisfied Clients Across South Jersey
             </h2>
             {/* Google Reviews Badge */}
             <a
@@ -256,7 +330,7 @@ export default function Home() {
                   ))}
                   <span className="text-sm font-bold text-slate-900 ml-1">5.0</span>
                 </div>
-                <p className="text-xs text-slate-500">33+ verified Google reviews</p>
+                <p className="text-xs text-slate-500">36 verified Google reviews</p>
               </div>
               <span className="text-xs font-semibold text-[#0e319a] border-l border-slate-200 pl-3">Read Reviews ↗</span>
             </a>
@@ -303,7 +377,7 @@ export default function Home() {
                 <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
                 <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
               </svg>
-              See All 33+ Reviews on Google
+              See All 36 Verified Reviews on Google
             </a>
           </div>
         </div>
@@ -320,10 +394,10 @@ export default function Home() {
           </div>
           <StaggerContainer className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-14">
             {[
-              { icon: <Award className="w-7 h-7" />, stat: "34", count: 34, suffix: "", label: "Years Experience", desc: "Derek's hands-on industry expertise since 1992" },
-              { icon: <Clock className="w-7 h-7" />, stat: "24/7", count: null, label: "Support Available", desc: "Round-the-clock emergency response" },
-              { icon: <Users className="w-7 h-7" />, stat: "500+", count: 500, suffix: "+", label: "Satisfied Clients", desc: "Businesses across the tri-state area" },
-              { icon: <Shield className="w-7 h-7" />, stat: "NJ DCA", count: null, label: "Licensed", desc: "Fully licensed and insured contractor" },
+              { icon: <Award className="w-7 h-7" />, stat: `${YEARS_EXPERIENCE}+ Years`, count: YEARS_EXPERIENCE, suffix: "+", label: "Years Experience", desc: "Derek's hands-on industry expertise since 1992" },
+              { icon: <Clock className="w-7 h-7" />, stat: "24/7", count: null, suffix: "", label: "Support Available", desc: "Round-the-clock emergency response" },
+              { icon: <Users className="w-7 h-7" />, stat: "500+ Satisfied Clients", count: 500, suffix: "+", label: "Satisfied Clients", desc: "500+ Satisfied Clients across the tri-state area" },
+              { icon: <Shield className="w-7 h-7" />, stat: "NJ DCA", count: null, suffix: "", label: "Licensed", desc: "Fully licensed and insured contractor" },
             ].map((item) => (
               <StaggerItem key={item.label}>
                 <div className="text-center p-6">
@@ -332,7 +406,7 @@ export default function Home() {
                   </div>
                   <div className="font-heading text-3xl font-extrabold text-[#0e319a] mb-1">
                     {item.count !== null
-                      ? <CountUp value={item.count} suffix={item.suffix} />
+                      ? <StatCount value={item.count} suffix={item.suffix} />
                       : item.stat}
                   </div>
                   <div className="font-heading text-sm font-semibold text-slate-900 mb-1">{item.label}</div>
@@ -383,7 +457,7 @@ export default function Home() {
             ))}
           </div>
           <div className="flex flex-wrap justify-center gap-2 max-w-3xl mx-auto mb-10">
-            {(SERVICE_AREAS.newJersey as Record<string, string[]>)[activeCounty]?.map((town: string) => {
+            {activeTowns.map((town) => {
               return (
                 <Link
                   key={town}
@@ -555,7 +629,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ===== Review Schema — 5 verified Google reviews ===== */}
+      {/* ===== Review Schema — 36 verified Google reviews ===== */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -566,7 +640,7 @@ export default function Home() {
               reviewBody: "This truly is a 5 star company. Derek and his team exhibited a high degree of knowledge and professionalism while replacing my home security cameras. They returned my initial call promptly and were flexible when scheduling both the consult and installation. I will absolutely be referring this company to others!",
               reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
               author: { "@type": "Person", name: "Alexa Previti" },
-              itemReviewed: { "@type": "LocalBusiness", "@id": `${SITE.url}/#organization`, name: SITE.name },
+              itemReviewed: { "@id": `${SITE.url}/#organization` },
               publisher: { "@type": "Organization", name: "Google" },
             },
             {
@@ -575,7 +649,7 @@ export default function Home() {
               reviewBody: "Derek and his team just installed 7 cameras at my home, fast, reasonably priced and great equipment. I couldn't be happier and would definitely recommend.",
               reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
               author: { "@type": "Person", name: "Steven Berman" },
-              itemReviewed: { "@type": "LocalBusiness", "@id": `${SITE.url}/#organization`, name: SITE.name },
+              itemReviewed: { "@id": `${SITE.url}/#organization` },
               publisher: { "@type": "Organization", name: "Google" },
             },
             {
@@ -584,7 +658,7 @@ export default function Home() {
               reviewBody: "Derek and his team are the best in the business. I only call him when I want the job done right. His team came in they designed a slatted wood wall with integrated lighting that everyone is raving over. He handled my lights, my security cameras, and a few other odds and ends. FRANCHISE LEVEL service!",
               reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
               author: { "@type": "Person", name: "Mitchell Sands" },
-              itemReviewed: { "@type": "LocalBusiness", "@id": `${SITE.url}/#organization`, name: SITE.name },
+              itemReviewed: { "@id": `${SITE.url}/#organization` },
               publisher: { "@type": "Organization", name: "Google" },
             },
             {
@@ -593,7 +667,7 @@ export default function Home() {
               reviewBody: "You Need L.E.D. (Derek) installed security cameras in our 20,000 square foot building. His service is efficient, thorough and customer service is first rate!",
               reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
               author: { "@type": "Person", name: "Margarete Roberts" },
-              itemReviewed: { "@type": "LocalBusiness", "@id": `${SITE.url}/#organization`, name: SITE.name },
+              itemReviewed: { "@id": `${SITE.url}/#organization` },
               publisher: { "@type": "Organization", name: "Google" },
             },
             {
@@ -602,7 +676,7 @@ export default function Home() {
               reviewBody: "I would highly recommend You Need L.E.D. The entire process from start to finish was flawless! Derek is always there for a question, even years after completion. This is a top shelf company!",
               reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
               author: { "@type": "Person", name: "Michael Montemuro" },
-              itemReviewed: { "@type": "LocalBusiness", "@id": `${SITE.url}/#organization`, name: SITE.name },
+              itemReviewed: { "@id": `${SITE.url}/#organization` },
               publisher: { "@type": "Organization", name: "Google" },
             },
           ]),
@@ -656,145 +730,26 @@ export default function Home() {
         }}
       />
 
-      {/* ===== FULL AEO SCHEMA: Organization + LocalBusiness + WebSite ===== */}
+      {/* ===== WebSite Schema =====
+          The Organization / LocalBusiness entity is defined exactly once, in the
+          static <head> of client/index.html (@id https://www.youneedled.com/#organization).
+          Do not re-declare it here — reference it by @id. */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify([
-            {
-              "@context": "https://schema.org",
-              "@type": ["LocalBusiness", "SecurityAlarmAgency"],
-              "@id": `${SITE.url}/#organization`,
-              name: SITE.name,
-              alternateName: "You Need LED",
-              url: SITE.url,
-              logo: `${SITE.url}/logo.png`,
-              image: `${SITE.url}/hero-main-1200w.webp`,
-              description: "NJ DCA Licensed commercial and residential security camera, access control, fire alarm, VoIP, and digital signage installation company serving South Jersey and the Delaware Valley since 2010.",
-              foundingDate: "2009",
-              slogan: "Professional Security & Technology Solutions for South Jersey",
-              // NAICS 561621 = Security Systems Services (except Locksmiths)
-              naics: "561621",
-              telephone: SITE.phone,
-              email: SITE.email,
-              address: {
-                "@type": "PostalAddress",
-                streetAddress: SITE.address.street,
-                addressLocality: SITE.address.city,
-                addressRegion: SITE.address.state,
-                postalCode: SITE.address.zip,
-                addressCountry: "US",
-              },
-              geo: {
-                "@type": "GeoCoordinates",
-                latitude: 39.5871,
-                longitude: -74.5654,
-              },
-              areaServed: [
-                { "@type": "State", name: "New Jersey" },
-                { "@type": "State", name: "Pennsylvania" },
-                { "@type": "State", name: "Delaware" },
-                { "@type": "City", name: "Cherry Hill, NJ" },
-                { "@type": "City", name: "Voorhees, NJ" },
-                { "@type": "City", name: "Mount Laurel, NJ" },
-                { "@type": "City", name: "Egg Harbor Township, NJ" },
-                { "@type": "City", name: "Somers Point, NJ" },
-                { "@type": "City", name: "Atlantic City, NJ" },
-                { "@type": "City", name: "Philadelphia, PA" },
-              ],
-              openingHoursSpecification: [
-                { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday"], opens: "08:00", closes: "18:00" },
-                { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "09:00", closes: "14:00" },
-              ],
-              aggregateRating: {
-                "@type": "AggregateRating",
-                ratingValue: "5.0",
-                reviewCount: "33",
-                bestRating: "5",
-              },
-              hasCredential: [
-                { "@type": "EducationalOccupationalCredential", credentialCategory: "license", name: "NJ DCA Security License", identifier: "34BF00056900" },
-                { "@type": "EducationalOccupationalCredential", credentialCategory: "license", name: "NJ DCA Fire Alarm License", identifier: "34FA00102800" },
-              ],
-              sameAs: [
-                SITE.social.facebook,
-                SITE.social.instagram,
-                "https://www.yelp.com/biz/you-need-led",
-                "https://www.linkedin.com/company/you-need-led",
-                "https://maps.app.goo.gl/youneedled",
-                "https://www.homeadvisor.com/rated.YouNeedLED.html",
-                "https://www.bbb.org/us/nj/egg-harbor-township/profile/security-systems/you-need-led-0221-90060282",
-              ],
-              priceRange: "$$",
-              currenciesAccepted: "USD",
-              paymentAccepted: "Cash, Credit Card, Check, Financing",
-              hasOfferCatalog: {
-                "@type": "OfferCatalog",
-                name: "Security & Technology Services",
-                itemListElement: [
-                  { "@type": "Offer", itemOffered: { "@type": "Service", "@id": `${SITE.url}/services/video-surveillance#service`, name: "Commercial Security Camera Systems", description: "4K AI-powered security camera installation with cloud storage, license plate recognition, and 24/7 remote monitoring for businesses and residences in South Jersey.", url: `${SITE.url}/services/video-surveillance`, provider: { "@id": `${SITE.url}/#organization` } } },
-                  { "@type": "Offer", itemOffered: { "@type": "Service", "@id": `${SITE.url}/services/fire-alarm#service`, name: "Fire Alarm System Installation", description: "NFPA 72 compliant fire alarm installation, inspection, and 24/7 monitoring for commercial and residential properties in New Jersey.", url: `${SITE.url}/services/fire-alarm`, provider: { "@id": `${SITE.url}/#organization` } } },
-                  { "@type": "Offer", itemOffered: { "@type": "Service", "@id": `${SITE.url}/services/access-control#service`, name: "Access Control Systems", description: "Keyless entry, cloud-managed door access, and credential management systems for commercial buildings and multi-tenant properties.", url: `${SITE.url}/services/access-control`, provider: { "@id": `${SITE.url}/#organization` } } },
-                  { "@type": "Offer", itemOffered: { "@type": "Service", "@id": `${SITE.url}/services/voip#service`, name: "Hosted VoIP Phone Systems", description: "Cloud-based business phone systems with unlimited calling, auto-attendant, voicemail-to-email, and mobile app for South Jersey businesses.", url: `${SITE.url}/services/voip`, provider: { "@id": `${SITE.url}/#organization` } } },
-                  { "@type": "Offer", itemOffered: { "@type": "Service", "@id": `${SITE.url}/services/ai-voice-agent#service`, name: "LEDConnect AI Voice Agent", description: "AI-powered virtual receptionist that answers calls 24/7, blocks spam, captures leads, and schedules appointments for South Jersey businesses.", url: `${SITE.url}/services/ai-voice-agent`, provider: { "@id": `${SITE.url}/#organization` } } },
-                  { "@type": "Offer", itemOffered: { "@type": "Service", "@id": `${SITE.url}/services/intrusion-detection#service`, name: "Intrusion Detection & Burglar Alarms", description: "Professionally monitored burglar alarm systems with motion detection, door/window sensors, and 24/7 central station monitoring.", url: `${SITE.url}/services/intrusion-detection`, provider: { "@id": `${SITE.url}/#organization` } } },
-                  { "@type": "Offer", itemOffered: { "@type": "Service", "@id": `${SITE.url}/services/digital-signage#service`, name: "Digital Signage & LED Video Walls", description: "Indoor and outdoor LED video walls, digital menu boards, and managed content display systems for retail, hospitality, and corporate environments.", url: `${SITE.url}/services/digital-signage`, provider: { "@id": `${SITE.url}/#organization` } } },
-                  { "@type": "Offer", itemOffered: { "@type": "Service", "@id": `${SITE.url}/services/jobsite-security#service`, name: "Jobsite & Construction Site Security", description: "Solar-powered wireless security cameras and temporary alarm systems for active construction sites with no power or internet required.", url: `${SITE.url}/services/jobsite-security`, provider: { "@id": `${SITE.url}/#organization` } } },
-                  { "@type": "Offer", itemOffered: { "@type": "Service", "@id": `${SITE.url}/services/cannabis-security#service`, name: "Cannabis Facility Security Systems NJ", description: "NJ CRC compliant security camera, access control, and alarm systems for licensed cannabis dispensaries and cultivation facilities in New Jersey.", url: `${SITE.url}/services/cannabis-security`, provider: { "@id": `${SITE.url}/#organization` } } },
-                  { "@type": "Offer", itemOffered: { "@type": "Service", "@id": `${SITE.url}/services/business-phone-systems-south-jersey#service`, name: "Business Phone Systems South Jersey", description: "Hosted PBX, VoIP, and Microsoft Teams-integrated business phone systems for small and mid-size businesses in South Jersey and the Delaware Valley.", url: `${SITE.url}/services/business-phone-systems-south-jersey`, provider: { "@id": `${SITE.url}/#organization` } } },
-                ],
-              },
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "@id": `${SITE.url}/#website`,
+            name: SITE.name,
+            url: SITE.url,
+            publisher: { "@id": `${SITE.url}/#organization` },
+            potentialAction: {
+              "@type": "SearchAction",
+              target: { "@type": "EntryPoint", urlTemplate: `${SITE.url}/blog?q={search_term_string}` },
+              "query-input": "required name=search_term_string",
             },
-            {
-              "@context": "https://schema.org",
-              "@type": "Organization",
-              "@id": `${SITE.url}/#corp`,
-              name: "You Need L.E.D. L.L.C.",
-              legalName: "You Need L.E.D. L.L.C.",
-              alternateName: ["You Need LED", "YouNeedLED", "YNL"],
-              url: SITE.url,
-              logo: {
-                "@type": "ImageObject",
-                url: `${SITE.url}/logo.png`,
-                width: 112,
-                height: 112,
-              },
-              image: `${SITE.url}/hero-main-1200w.webp`,
-              foundingDate: "2009",
-              description: "You Need L.E.D. L.L.C. is a New Jersey-licensed security systems integrator specializing in commercial security cameras, fire alarm systems, access control, VoIP phone systems, AI voice agents, and digital signage. Serving South Jersey, Philadelphia, and the Delaware Valley.",
-              telephone: SITE.phone,
-              email: SITE.email,
-              address: {
-                "@type": "PostalAddress",
-                streetAddress: SITE.address.street,
-                addressLocality: SITE.address.city,
-                addressRegion: SITE.address.state,
-                postalCode: SITE.address.zip,
-                addressCountry: "US",
-              },
-              sameAs: [
-                SITE.social.facebook,
-                SITE.social.instagram,
-                "https://www.yelp.com/biz/you-need-led",
-                "https://www.linkedin.com/company/you-need-led",
-                "https://maps.app.goo.gl/youneedled",
-              ],
-              subjectOf: { "@id": `${SITE.url}/#website` },
-            },
-            {
-              "@context": "https://schema.org",
-              "@type": "WebSite",
-              "@id": `${SITE.url}/#website`,
-              name: SITE.name,
-              url: SITE.url,
-              publisher: { "@id": `${SITE.url}/#organization` },
-              potentialAction: {
-                "@type": "SearchAction",
-                target: { "@type": "EntryPoint", urlTemplate: `${SITE.url}/blog?q={search_term_string}` },
-                "query-input": "required name=search_term_string",
-              },
-            },
-          ]),
+          }),
         }}
       />
       {/* BreadcrumbList Schema */}

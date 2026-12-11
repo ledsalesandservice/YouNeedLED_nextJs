@@ -7,13 +7,14 @@ import {
   CheckCircle2, ArrowRight, Phone, Clock
 } from "lucide-react";
 import { FadeIn, StaggerContainer, StaggerItem } from "@/components/animations";
+import { YEARS_EXPERIENCE_TEXT } from "@/lib/business";
 
 export default function CannabisSecurity() {
   return (
     <>
       <SEOHead
         title="Cannabis Security Systems NJ | CRC Compliant | You Need LED"
-        description="CRC-compliant cannabis security for NJ cultivators, manufacturers & dispensaries. Cameras, access control, 24/7 monitoring. NJ DCA licensed since 2004. (609) 335-0123."
+        description="CRC-compliant cannabis security for NJ cultivators, manufacturers & dispensaries. Cameras, access control, 24/7 monitoring. NJ DCA licensed since 1992. (609) 335-0123."
         canonical="/services/cannabis-security"
       />
 
@@ -24,24 +25,7 @@ export default function CannabisSecurity() {
         "serviceType": "Cannabis Facility Security System Installation",
         "name": "NJ Cannabis Facility Security Systems",
         "description": "CRC-compliant security system design, installation, and 24/7 monitoring for New Jersey cannabis cultivators, manufacturers, and dispensaries per N.J.A.C. 17:30-9.10.",
-        "provider": {
-          "@type": "LocalBusiness",
-          "name": SITE.name,
-          "telephone": SITE.phone,
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "199 New Rd Ste 61",
-            "addressLocality": "Linwood",
-            "addressRegion": "NJ",
-            "postalCode": "08221"
-          },
-          "url": SITE.url,
-          "hasCredential": [
-            "NJ DCA Burglar Alarm License #34BF00056900",
-            "NJ DCA Fire Alarm License #34FA00102800",
-            "NJ DCA General License #34BA00129400"
-          ]
-        },
+                "provider": { "@id": `${SITE.url}/#organization` },
         "areaServed": [
           "South Jersey", "Atlantic County NJ", "Camden County NJ",
           "Cumberland County NJ", "Gloucester County NJ",
@@ -106,7 +90,7 @@ export default function CannabisSecurity() {
         heroImageAlt="CRC-compliant surveillance camera system at a New Jersey cannabis facility"
         heroSrcSet={IMAGE_SRCSETS.heroCameras}
         primaryCta={{ label: "Get CRC Compliance Assessment", href: "/contact" }}
-        secondaryCta={{ label: "Call (609) 335-0123", href: "tel:6093350123" }}
+        secondaryCta={{ label: "Call (609) 335-0123", href: "tel:+16093350123" }}
         features={[
           {
             icon: <Camera className="w-6 h-6" />,
@@ -222,7 +206,7 @@ export default function CannabisSecurity() {
                 {
                   icon: <FileCheck className="w-8 h-8 text-[#0e319a]" />,
                   title: "Licensed Since 2004",
-                  desc: "NJ DCA burglar alarm (#34BF00056900), fire (#34FA00102800), and general (#34BA00129400) licenses — held for over 20 years."
+                  desc: `NJ DCA burglar alarm (#34BF00056900), fire (#34FA00102800), and general (#34BA00129400) licenses — held for over ${YEARS_EXPERIENCE_TEXT}.`
                 },
                 {
                   icon: <Camera className="w-8 h-8 text-[#0e319a]" />,
@@ -270,7 +254,7 @@ export default function CannabisSecurity() {
                   Schedule Compliance Assessment <ArrowRight className="w-4 h-4" />
                 </Link>
                 <a
-                  href="tel:6093350123"
+                  href="tel:+16093350123"
                   className="inline-flex items-center gap-2 px-8 py-4 border-2 border-white text-white font-semibold rounded-lg hover:bg-white/10 transition-colors"
                 >
                   <Phone className="w-4 h-4" /> (609) 335-0123

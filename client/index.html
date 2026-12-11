@@ -59,6 +59,167 @@
 
     <link rel="canonical" href="https://www.youneedled.com/" />
 
+    <!--
+      Canonical Organization schema — the SINGLE source of truth for this business.
+      This file is the template for every route (scripts/server copy it per page),
+      so this block ships on all pages. Do not add a second LocalBusiness /
+      Organization block elsewhere; reference it by @id instead:
+      https://www.youneedled.com/#organization
+      Location: listed as mailing/office address only — service-area business,
+      no retail storefront walk-ins.
+    -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": ["SecuritySystemInstaller", "LocalBusiness"],
+      "@id": "https://www.youneedled.com/#organization",
+      "name": "You Need L.E.D. LLC",
+      "legalName": "You Need L.E.D. LLC",
+      "alternateName": ["You Need LED", "YouNeedLED", "YNL"],
+      "url": "https://www.youneedled.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.youneedled.com/logo.png",
+        "width": 112,
+        "height": 112
+      },
+      "image": "https://www.youneedled.com/hero-main-1200w.webp",
+      "description": "NJ DCA licensed security systems installer serving South Jersey: 4K AI video surveillance, commercial access control, hosted VoIP and PBX phone systems, the LEDConnect AI voice agent, commercial fire and intrusion alarms, and LED digital signage. Licensed, bonded and insured, serving Atlantic, Cape May, Camden and Burlington counties.",
+      "foundingDate": "2010",
+      "founder": { "@type": "Person", "name": "Derek Weikel" },
+      "slogan": "Professional Security & Technology Solutions for South Jersey",
+      "naics": "561621",
+      "telephone": "+1-609-335-0123",
+      "email": "info@youneedled.com",
+      "priceRange": "$$",
+      "currenciesAccepted": "USD",
+      "paymentAccepted": "Cash, Credit Card, Check, Financing",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "199 New Rd Ste 61",
+        "addressLocality": "Linwood",
+        "addressRegion": "NJ",
+        "postalCode": "08221",
+        "addressCountry": "US"
+      },
+      "geo": { "@type": "GeoCoordinates", "latitude": 39.3398, "longitude": -74.5774 },
+      "areaServed": [
+        { "@type": "AdministrativeArea", "name": "Atlantic County, NJ" },
+        { "@type": "AdministrativeArea", "name": "Cape May County, NJ" },
+        { "@type": "AdministrativeArea", "name": "Camden County, NJ" },
+        { "@type": "AdministrativeArea", "name": "Burlington County, NJ" }
+      ],
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "08:00",
+          "closes": "18:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Saturday",
+          "opens": "09:00",
+          "closes": "14:00"
+        }
+      ],
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5.0",
+        "reviewCount": "36",
+        "bestRating": "5"
+      },
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "license",
+          "name": "NJ DCA Security License",
+          "identifier": "34BF00056900"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "license",
+          "name": "NJ DCA Fire Alarm License",
+          "identifier": "34FA00102800"
+        }
+      ],
+      "sameAs": [
+        "https://www.facebook.com/youneedled",
+        "https://www.instagram.com/youneedled",
+        "https://g.page/youneedled",
+        "https://www.youtube.com/@YouNeedLED-Security",
+        "https://www.yelp.com/biz/you-need-led",
+        "https://www.linkedin.com/company/you-need-led"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Security & Technology Services",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "4K AI Video Surveillance",
+              "url": "https://www.youneedled.com/services/video-surveillance",
+              "description": "4K AI security camera installation with analytics, license plate recognition and cloud storage for commercial and residential properties.",
+              "provider": { "@id": "https://www.youneedled.com/#organization" }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Commercial Access Control",
+              "url": "https://www.youneedled.com/services/access-control",
+              "description": "Cloud-managed door access with RFID, biometric and mobile credentials for commercial buildings and multi-tenant properties.",
+              "provider": { "@id": "https://www.youneedled.com/#organization" }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Hosted VoIP & PBX Systems",
+              "url": "https://www.youneedled.com/services/voip",
+              "description": "Cloud PBX and hosted VoIP phone systems with auto-attendant, voicemail-to-email and mobile app for South Jersey businesses.",
+              "provider": { "@id": "https://www.youneedled.com/#organization" }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "LEDConnect AI Voice Agent",
+              "url": "https://www.youneedled.com/services/ai-voice-agent",
+              "description": "AI virtual receptionist that answers calls 24/7, blocks spam, captures leads and books appointments.",
+              "provider": { "@id": "https://www.youneedled.com/#organization" }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Commercial Fire & Intrusion Alarms",
+              "url": "https://www.youneedled.com/services/fire-alarm-systems",
+              "description": "NFPA 72 fire alarm installation, inspection and monitoring plus monitored intrusion detection with video verification.",
+              "provider": { "@id": "https://www.youneedled.com/#organization" }
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "LED Digital Signage & Video Walls",
+              "url": "https://www.youneedled.com/services/digital-signage",
+              "description": "Indoor and outdoor LED video walls, digital menu boards and cloud-managed content displays for retail, hospitality and corporate sites.",
+              "provider": { "@id": "https://www.youneedled.com/#organization" }
+            }
+          }
+        ]
+      }
+    }
+    </script>
+
     <!-- Open Graph — static fallback so Facebook/LinkedIn/Twitter previews work without JS -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="You Need L.E.D." />

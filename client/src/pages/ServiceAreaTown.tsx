@@ -10,6 +10,7 @@ import { getServiceAreaBySlug, SERVICE_AREA_TOWNS } from "@/lib/serviceAreaData"
 import { LOCATION_SERVICES } from "@/lib/locationData";
 import { SITE } from "@/lib/siteData";
 import SEOHead from "@/components/SEOHead";
+import { GOOGLE_RATING, YEARS_EXPERIENCE_LABEL, YEARS_EXPERIENCE_TEXT } from "@/lib/business";
 import {
   Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink,
   BreadcrumbPage, BreadcrumbSeparator,
@@ -120,7 +121,7 @@ export default function ServiceAreaTown() {
           <div className="flex flex-wrap justify-center gap-x-10 gap-y-3 text-sm text-slate-600">
             <span className="flex items-center gap-2"><BadgeCheck className="w-4 h-4 text-[#0e319a]" /> NJ Licensed &amp; Insured</span>
             <span className="flex items-center gap-2"><MapPin className="w-4 h-4 text-[#f97015]" /> {town.proximity}</span>
-            <span className="flex items-center gap-2"><Star className="w-4 h-4 text-[#f97015]" /> 5.0 Stars • 34 Years Experience</span>
+            <span className="flex items-center gap-2"><Star className="w-4 h-4 text-[#f97015]" /> {GOOGLE_RATING} Stars • {YEARS_EXPERIENCE_LABEL} Experience</span>
             <span className="flex items-center gap-2"><Shield className="w-4 h-4 text-[#0e319a]" /> 24/7 Monitoring Available</span>
           </div>
         </div>
@@ -325,46 +326,23 @@ export default function ServiceAreaTown() {
         </div>
       </section>
 
-      {/* LocalBusiness Schema with Service Area */}
+      {/* Service Schema — describes the service in this town.
+          The business itself is defined once in client/index.html (@id #organization). */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "LocalBusiness",
-            name: "You Need L.E.D.",
-            description: `Professional security cameras, access control, alarms, fire alarm systems, and business VoIP in ${town.name}, ${town.stateAbbr}. NJ DCA Licensed. 34 years of industry experience.`,
-            url: pageUrl,
-            telephone: SITE.phone,
-            email: SITE.email,
-            image: `${SITE.url}/logo-192.png`,
-            logo: `${SITE.url}/logo-192.png`,
-            foundingDate: "2010",
-            address: {
-              "@type": "PostalAddress",
-              streetAddress: SITE.address.street,
-              addressLocality: SITE.address.city,
-              addressRegion: SITE.address.state,
-              postalCode: SITE.address.zip,
-              addressCountry: "US",
-            },
-            geo: { "@type": "GeoCoordinates", latitude: town.geo.lat, longitude: town.geo.lng },
+            "@type": "Service",
+            "name": `Security, Network & Low-Voltage Services in ${town.name}, ${town.stateAbbr}`,
+            serviceType: "Security system installation",
+            description: `Professional security cameras, access control, alarms, fire alarm systems and business VoIP in ${town.name}, ${town.stateAbbr}. NJ DCA Licensed.`,
+            provider: { "@id": `${SITE.url}/#organization` },
             areaServed: {
               "@type": "City",
               name: `${town.officialName}, ${town.stateAbbr}`,
             },
-            priceRange: "$$",
-            aggregateRating: {
-              "@type": "AggregateRating",
-              ratingValue: "5.0",
-              reviewCount: "33",
-              bestRating: "5",
-            },
-            hasCredential: [
-              { "@type": "EducationalOccupationalCredential", credentialCategory: "license", name: "NJ DCA Security License", identifier: "34BF00056900" },
-              { "@type": "EducationalOccupationalCredential", credentialCategory: "license", name: "NJ DCA Fire Alarm License", identifier: "34FA00102800" },
-            ],
-            sameAs: [SITE.social.facebook, SITE.social.instagram, SITE.social.google, SITE.social.youtube],
+            url: pageUrl,
           }),
         }}
       />

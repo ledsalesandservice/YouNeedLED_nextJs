@@ -19,7 +19,7 @@ export default function VideoSurveillance() {
         "@type": "Service",
         name: "Security Camera Installation",
         description: "Professional 4K AI-powered security camera installation for commercial and residential properties in South Jersey. Includes license plate recognition, cloud storage, and 24/7 monitoring.",
-        provider: { "@type": "LocalBusiness", "@id": `${SITE.url}/#organization`, name: SITE.name, url: SITE.url, telephone: SITE.phone },
+        provider: { "@id": `${SITE.url}/#organization` },
         areaServed: [
           { "@type": "State", name: "New Jersey" },
           { "@type": "City", name: "Cherry Hill, NJ" },

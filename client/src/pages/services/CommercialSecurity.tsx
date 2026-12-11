@@ -6,6 +6,7 @@ import { Link } from "wouter";
 import SEOHead from "@/components/SEOHead";
 import { SITE, IMAGES, IMAGE_SRCSETS } from "@/lib/siteData";
 import { Camera, KeyRound, Flame, ShieldAlert, HardHat, Building2, ArrowRight, Phone, CheckCircle2, ChevronDown } from "lucide-react";
+import { FOUNDED_YEAR, LICENSE_YEAR, YEARS_EXPERIENCE, YEARS_EXPERIENCE_TEXT, YEARS_IN_BUSINESS, GOOGLE_RATING, GOOGLE_REVIEW_COUNT, GOOGLE_REVIEWS_TEXT, CLIENT_COUNT_LABEL } from "@/lib/business";
 
 const faqs = [
   { q: "How much does a commercial security system cost in South Jersey?", a: "Commercial security system costs vary based on property size, number of cameras, access control points, and monitoring requirements. A basic business camera system starts around $2,500–$5,000 installed. A full solution with cameras, access control, and alarm monitoring typically runs $5,000–$20,000+ for mid-size commercial properties. You Need L.E.D. provides free on-site assessments and detailed quotes — call (609) 335-0123." },
@@ -15,7 +16,7 @@ const faqs = [
   { q: "Do you offer 24/7 monitoring for commercial alarm systems?", a: "Yes. Our intrusion detection systems are connected to a UL-listed central monitoring station that monitors alarms 24 hours a day, 7 days a week, 365 days a year. When an alarm triggers, the monitoring center attempts to verify the event and dispatches the appropriate response — police, fire, or EMS — based on the alarm type." },
   { q: "How long does a commercial security installation take?", a: "Installation timelines depend on project scope. A basic camera system for a small business typically takes one day. A full commercial installation with cameras, access control, and fire alarm integration may take 2–5 days. Our project manager will provide a detailed schedule before work begins so your business operations are minimally disrupted." },
   { q: "What areas of South Jersey do you serve for commercial security?", a: "You Need L.E.D. serves all of South Jersey and the Delaware Valley from our Linwood, NJ office. Our service area includes Atlantic, Cape May, Camden, Burlington, Gloucester, Ocean, and Cumberland counties in New Jersey, plus Philadelphia and the greater Delaware Valley. We also serve Delaware and parts of Maryland." },
-  { q: "How long has You Need L.E.D. been in business?", a: "You Need L.E.D. has been serving South Jersey commercial and residential clients since 2010. Owner Derek Weikel brings 34 years of industry experience — 18 years in the field before founding the company. We hold a 5.0-star Google rating with 33+ verified reviews and have completed security installations for 500+ satisfied clients across the tri-state area." },
+  { q: "How long has You Need L.E.D. been in business?", a: `You Need L.E.D. has been serving South Jersey commercial and residential clients since ${FOUNDED_YEAR}. Owner Derek Weikel has been licensed and installing systems since ${LICENSE_YEAR}, bringing ${YEARS_EXPERIENCE}+ years of industry experience. We hold a ${GOOGLE_RATING}-star Google rating with ${GOOGLE_REVIEWS_TEXT} and have completed security installations for ${CLIENT_COUNT_LABEL} across the tri-state area.` },
 ];
 
 const services = [
@@ -39,28 +40,19 @@ export default function CommercialSecurity() {
         "@context": "https://schema.org",
         "@graph": [
           {
-            "@type": "LocalBusiness",
-            name: SITE.name,
-            url: SITE.url,
-            telephone: SITE.phone,
-            description: "NJ DCA Licensed commercial security company serving South Jersey and the Delaware Valley since 2010. Owner Derek Weikel brings 34 years of industry experience. Services include 4K security cameras, access control, fire alarm systems, intrusion detection, jobsite security, VoIP, and digital signage.",
-            address: { "@type": "PostalAddress", streetAddress: "199 New Rd Ste 61", addressLocality: "Linwood", addressRegion: "NJ", postalCode: "08221", addressCountry: "US" },
-            geo: { "@type": "GeoCoordinates", latitude: 39.3398, longitude: -74.5774 },
-            areaServed: ["South Jersey", "Delaware Valley", "Cherry Hill NJ", "Voorhees NJ", "Mount Laurel NJ", "Egg Harbor Township NJ", "Atlantic City NJ", "Philadelphia PA"],
-            hasCredential: "NJ DCA License #34BF00056900",
-            aggregateRating: { "@type": "AggregateRating", ratingValue: "5.0", reviewCount: "33", bestRating: "5" },
-            hasOfferCatalog: {
-              "@type": "OfferCatalog",
-              name: "Commercial Security Services",
-              itemListElement: [
-                { "@type": "Offer", itemOffered: { "@type": "Service", name: "Video Surveillance", url: `${SITE.url}/services/video-surveillance` } },
-                { "@type": "Offer", itemOffered: { "@type": "Service", name: "Access Control", url: `${SITE.url}/services/access-control` } },
-                { "@type": "Offer", itemOffered: { "@type": "Service", name: "Fire Alarm Systems", url: `${SITE.url}/services/fire-alarm-systems` } },
-                { "@type": "Offer", itemOffered: { "@type": "Service", name: "Intrusion Detection", url: `${SITE.url}/services/intrusion-detection` } },
-                { "@type": "Offer", itemOffered: { "@type": "Service", name: "Jobsite Security", url: `${SITE.url}/services/jobsite-security` } },
-                { "@type": "Offer", itemOffered: { "@type": "Service", name: "Digital Signage", url: `${SITE.url}/services/digital-signage` } },
-              ],
-            },
+            "@type": "Service",
+            "@id": `${SITE.url}/services/commercial-security#service`,
+            name: "Commercial Security Systems",
+            serviceType: "Commercial security system installation",
+            description: `NJ DCA Licensed commercial security across South Jersey: 4K security cameras, access control, fire alarm systems, intrusion detection, jobsite security and digital signage. Owner Derek Weikel brings ${YEARS_EXPERIENCE_TEXT} of industry experience.`,
+            provider: { "@id": `${SITE.url}/#organization` },
+            areaServed: [
+              { "@type": "AdministrativeArea", name: "Atlantic County, NJ" },
+              { "@type": "AdministrativeArea", name: "Cape May County, NJ" },
+              { "@type": "AdministrativeArea", name: "Camden County, NJ" },
+              { "@type": "AdministrativeArea", name: "Burlington County, NJ" },
+            ],
+            url: `${SITE.url}/services/commercial-security`,
           },
         ],
       }) }} />
@@ -137,9 +129,9 @@ export default function CommercialSecurity() {
             {[
               "NJ DCA Licensed & Insured (34BF00056900)",
               "Fire Alarm Licensed (34FA00102800)",
-              "16 Years in Business",
-              "500+ Satisfied Clients",
-              "5.0 Star Google Rating",
+              `${YEARS_IN_BUSINESS} Years in Business`,
+              CLIENT_COUNT_LABEL,
+              `${GOOGLE_RATING} Star Google Rating`,
               "24/7 Emergency Support",
               "Free Security Assessments",
               "Custom System Design",

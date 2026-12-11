@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Shield, CheckCircle, Download, Phone, Star, Award, Users } from "lucide-react";
 import SEOHead from "../components/SEOHead";
 import { SITE } from "../lib/siteData";
+import { GOOGLE_RATING, GOOGLE_REVIEWS_TEXT, YEARS_EXPERIENCE_TEXT } from "@/lib/business";
 
 interface FormData {
   firstName: string;
@@ -19,7 +20,7 @@ const CHECKLIST_ITEMS = [
 ];
 
 const TRUST_ITEMS = [
-  { icon: Star, label: "5.0 Google Rating", sub: "32+ verified reviews" },
+  { icon: Star, label: `${GOOGLE_RATING} Google Rating`, sub: `${GOOGLE_REVIEWS_TEXT}` },
   { icon: Award, label: "NJ DCA Licensed", sub: "#34BF00056900" },
   { icon: Users, label: "500+ Clients", sub: "South Jersey & Delaware Valley" },
 ];
@@ -123,7 +124,7 @@ export default function SecurityAudit() {
                 What's Inside the Checklist
               </h2>
               <p className="text-slate-600 mb-8">
-                Our licensed technicians condensed 15+ years of on-site evaluations into this 10-point self-assessment. If you answer "No" or "Unsure" to more than two questions, your property may be at risk.
+                Our licensed technicians condensed {YEARS_EXPERIENCE_TEXT} of on-site evaluations into this 10-point self-assessment. If you answer "No" or "Unsure" to more than two questions, your property may be at risk.
               </p>
 
               <div className="space-y-6">

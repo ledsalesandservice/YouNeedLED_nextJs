@@ -1,4 +1,5 @@
 // Currently contains 61 posts
+import { YEARS_EXPERIENCE_TEXT, GOOGLE_RATING, GOOGLE_REVIEWS_TEXT } from "@/lib/business";
 
 export interface BlogPost {
   slug: string;
@@ -257,7 +258,7 @@ General handymen do not have the specialized knowledge required to build a secur
 
 ### Long-Term Support
 
-Security is a long-term investment. When you hire a professional, licensed company with 15+ years of local history, you know we will be there to support you. We provide ongoing maintenance, firmware updates, and rapid service calls.
+Security is a long-term investment. When you hire a professional, licensed company with ${YEARS_EXPERIENCE_TEXT} of local history, you know we will be there to support you. We provide ongoing maintenance, firmware updates, and rapid service calls.
 
 Don't cut corners on your business's safety. Trust the licensed experts at You Need L.E.D. for all your commercial security needs in South Jersey.`
   },
@@ -352,7 +353,7 @@ Ready to modernize your space? Contact us today to discuss digital signage solut
     content: `
 # Securing Your Business in Atlantic City: A 2026 Guide
 
-> **TL;DR:** Atlantic City businesses need layered security — access control for multi-family properties, POS-integrated cameras for retail, and AI-powered video analytics for smart threat detection. You Need L.E.D. is a locally-based, NJ DCA Licensed installer (#34BF00056900) with 15+ years and 12+ completed projects in Atlantic City. Call **(609) 335-0123** for a free on-site assessment.
+> **TL;DR:** Atlantic City businesses need layered security — access control for multi-family properties, POS-integrated cameras for retail, and AI-powered video analytics for smart threat detection. You Need L.E.D. is a locally-based, NJ DCA Licensed installer (#34BF00056900) with ${YEARS_EXPERIENCE_TEXT} and 12+ completed projects in Atlantic City. Call **(609) 335-0123** for a free on-site assessment.
 
 **Introduction: More Than Just the Boardwalk**
 
@@ -383,7 +384,7 @@ Modern security is about prevention, not just reaction. AI-powered video analyti
 
 **Your Licensed, Local Atlantic City Partner**
 
-When you choose a security provider, you\'re choosing a partner to protect your livelihood. You Need L.E.D. is not just a vendor; we are part of the Atlantic City community. Our 15+ years of experience and our NJ DCA license (#34BF00056900) are your guarantee of professional, reliable service.
+When you choose a security provider, you\'re choosing a partner to protect your livelihood. You Need L.E.D. is not just a vendor; we are part of the Atlantic City community. Our ${YEARS_EXPERIENCE_TEXT} of experience and our NJ DCA license (#34BF00056900) are your guarantee of professional, reliable service.
 
 We live here, we work here. For a security system designed to meet the unique challenges of Atlantic City, call the local experts at **(609) 335-0123**.`,
   },
@@ -3582,7 +3583,7 @@ The total cost of your commercial security camera system isn't just about the pr
 
 ## Average Price Ranges in South Jersey
 
-Based on our 15+ years of experience installing systems across South Jersey, here are realistic price ranges for professional, hardwired (PoE) security camera systems, fully installed:
+Based on our ${YEARS_EXPERIENCE_TEXT} of experience installing systems across South Jersey, here are realistic price ranges for professional, hardwired (PoE) security camera systems, fully installed:
 
 ### Small Retail or Office Space (4 to 8 Cameras)
 * **Estimated Cost:** $2,500 – $5,500
@@ -3663,7 +3664,7 @@ Working with a local, licensed contractor like You Need L.E.D. means:
 - **Faster service response** — local dispatch means same-day or next-day service in most cases
 - **Equipment you own** — no leasing, no proprietary lock-in, no surprise fees
 - **Single contractor for everything** — cameras, access control, fire alarm, VoIP, and digital signage under one roof
-- **5.0-star Google rating** — 32+ verified reviews from real South Jersey commercial clients
+- **${GOOGLE_RATING}-star Google rating** — ${GOOGLE_REVIEWS_TEXT} from real South Jersey commercial clients
 
 ## The Bottom Line
 For residential homeowners with simple needs, a national brand may be adequate. For commercial property owners, business owners, and facilities managers across South Jersey, a local licensed contractor consistently delivers better outcomes — better system design, faster service, and a long-term partner who knows your facility.
@@ -4034,7 +4035,7 @@ From our Linwood, NJ base, we regularly serve clients in:
 
 ## What to Expect from the LED Team
 Every engagement starts with a free on-site assessment. We walk your facility, identify coverage gaps, and provide a written proposal with camera placement diagrams and equipment specifications — not a vague quote with line items you cannot interpret. We pull all required permits, handle the installation from cable runs to final programming, and provide hands-on training for your staff before we leave the job.
-After installation, we remain your single point of contact for monitoring, maintenance, and service. Our 5.0-star Google rating across 32+ reviews reflects a team that treats every commercial client like a long-term partner, not a one-time transaction.
+After installation, we remain your single point of contact for monitoring, maintenance, and service. Our ${GOOGLE_RATING}-star Google rating across ${GOOGLE_REVIEWS_TEXT} reflects a team that treats every commercial client like a long-term partner, not a one-time transaction.
 
 ## Get a Free Commercial Security Assessment
 If you manage or own a commercial property anywhere in South Jersey, call the LED team at **(609) 335-0123** or visit **youneedled.com** to schedule your free on-site assessment. We will design a system that fits your facility, your budget, and your compliance requirements — and we will be there when you need us.`

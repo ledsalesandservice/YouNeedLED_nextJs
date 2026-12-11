@@ -3,6 +3,8 @@
 // Design: "Shield & Signal" — Clean Corporate Authority
 // ============================================================
 
+import { HOURS, FOUNDED_YEAR, LICENSE_YEAR, YEARS_EXPERIENCE, YEARS_IN_BUSINESS } from "./business";
+
 export const SITE = {
   name: "You Need L.E.D.",
   tagline: "Professional Technology Services",
@@ -27,9 +29,9 @@ export const SITE = {
     youtubeSecurityChannel: "https://www.youtube.com/@YouNeedLED-Security",
   },
   hours: {
-    weekday: "Monday – Friday: 8:00 AM – 6:00 PM",
-    saturday: "Saturday: 9:00 AM – 2:00 PM",
-    sunday: "Sunday: Emergency Only",
+    weekday: HOURS.weekdays,
+    saturday: HOURS.saturday,
+    sunday: HOURS.sunday,
     emergency: "24/7 Emergency Response",
   },
 };
@@ -51,33 +53,23 @@ export const IMAGE_SRCSETS = {
   heroAccess: "/hero-access-400w.webp 400w, /hero-access-800w.webp 800w, /hero-access-1200w.webp 1200w, /hero-access-1920w.webp 1920w",
 };
 
+// Six service pillars — the canonical primary/footer service menu.
+export const SERVICE_PILLARS = [
+  { label: "4K AI Video Surveillance", href: "/services/video-surveillance" },
+  { label: "Commercial Access Control", href: "/services/access-control" },
+  { label: "Hosted VoIP & PBX Systems", href: "/services/voip" },
+  { label: "LEDConnect AI Voice Agent", href: "/services/ai-voice-agent" },
+  { label: "Commercial Fire & Intrusion Alarms", href: "/services/fire-alarm-systems" },
+  { label: "LED Digital Signage & Video Walls", href: "/services/digital-signage" },
+];
+
 export const NAV_ITEMS = [
   { label: "Home", href: "/" },
   {
-    label: "Commercial Security",
+    label: "Services",
     href: "/services/video-surveillance",
-    children: [
-      { label: "Video Surveillance", href: "/services/video-surveillance" },
-      { label: "Access Control", href: "/services/access-control" },
-      { label: "Fire Alarm Systems", href: "/services/fire-alarm-systems" },
-      { label: "Intrusion Detection", href: "/services/intrusion-detection" },
-      { label: "Jobsite Security", href: "/services/jobsite-security" },
-      { label: "Apartment Complexes", href: "/services/apartment-security" },
-      { label: "Fiber Optic Installation", href: "/services/fiber-optic" },
-      { label: "Cannabis Security", href: "/services/cannabis-security" },
-      { label: "Senior Care & Wellness Monitoring", href: "/services/senior-care-wellness" },
-    ],
+    children: SERVICE_PILLARS,
   },
-  {
-    label: "Business Phone Systems",
-    href: "/services/business-phone-systems-south-jersey",
-    children: [
-      { label: "Business Phone Systems", href: "/services/business-phone-systems-south-jersey" },
-      { label: "Hosted PBX & VoIP", href: "/services/voip" },
-      { label: "LEDConnect AI Voice", href: "/services/ai-voice-agent" },
-    ],
-  },
-  { label: "Digital Signage", href: "/services/digital-signage" },
   { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
   { label: "Service Areas", href: "/service-areas" },
@@ -218,6 +210,6 @@ export const FAQ_GENERAL = [
   },
   {
     q: "How long have you been in business?",
-    a: "You Need L.E.D. was founded in 2010 by Derek Weikel, who brings over 34 years of industry experience — 18 years working in the field before launching the company, and 16 years as owner and lead technician.",
+    a: `You Need L.E.D. was founded in ${FOUNDED_YEAR} by Derek Weikel, who has been licensed and installing systems since ${LICENSE_YEAR}. He brings ${YEARS_EXPERIENCE}+ years of industry experience — 18 years working in the field before launching the company, and ${YEARS_IN_BUSINESS} years as owner and lead technician.`,
   },
 ];

@@ -20,7 +20,7 @@ export default function ApartmentSecurity() {
         "@type": "Service",
         name: "Apartment Complex Security System Installation",
         description: "Complete security solutions for apartment complexes and multi-family properties in South Jersey, including video surveillance, access control, intercom systems, and 24/7 monitoring.",
-        provider: { "@type": "LocalBusiness", name: SITE.name, url: SITE.url, telephone: SITE.phone },
+        provider: { "@id": `${SITE.url}/#organization` },
         areaServed: ["South Jersey", "Atlantic County NJ", "Camden County NJ", "Burlington County NJ"],
         serviceType: "Apartment Security System Installation",
         url: `${SITE.url}/services/apartment-security`,

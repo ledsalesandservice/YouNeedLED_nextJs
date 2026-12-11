@@ -356,7 +356,7 @@ export default function TermsOfService() {
                     <div className="bg-slate-50 rounded-lg p-4 border border-slate-200">
                       <h3 className="font-semibold text-slate-900 mb-2">Contact Us</h3>
                       <ul className="space-y-2 text-slate-600">
-                        <li className="flex items-center gap-2"><Phone className="w-4 h-4 text-[#0e319a]" /><a href="tel:6093350123" className="hover:text-[#0e319a]">(609) 335-0123</a></li>
+                        <li className="flex items-center gap-2"><Phone className="w-4 h-4 text-[#0e319a]" /><a href="tel:+16093350123" className="hover:text-[#0e319a]">(609) 335-0123</a></li>
                         <li><a href="https://youneedled.com/contact" className="text-[#0e319a] hover:underline">youneedled.com/contact</a></li>
                         <li><a href="https://youneedled.com" className="text-[#0e319a] hover:underline">www.youneedled.com</a></li>
                       </ul>
@@ -398,7 +398,7 @@ export default function TermsOfService() {
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <a
-              href="tel:6093350123"
+              href="tel:+16093350123"
               className="inline-flex items-center gap-2 bg-[#0e319a] text-white font-semibold px-6 py-3 rounded-lg hover:bg-[#0c2a85] transition-colors"
             >
               <Phone className="w-4 h-4" />

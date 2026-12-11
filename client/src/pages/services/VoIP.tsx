@@ -19,7 +19,7 @@ export default function VoIP() {
       "@type": "Service",
       name: "Hosted PBX & VoIP Phone System Installation",
       description: "Enterprise-grade cloud phone systems with auto-attendant, Microsoft Teams integration, and LEDConnect AI Voice Agents for South Jersey businesses. Professional installation and support.",
-      provider: { "@type": "LocalBusiness", name: SITE.name, url: SITE.url, telephone: SITE.phone },
+      provider: { "@id": `${SITE.url}/#organization` },
       areaServed: [
         { "@type": "State", name: "New Jersey" },
         { "@type": "City", name: "Cherry Hill, NJ" },

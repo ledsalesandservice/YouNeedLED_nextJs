@@ -3,7 +3,7 @@
  * "Shield & Signal" design: Dark navy footer with organized columns
  */
 import { Link } from "wouter";
-import { SITE } from "@/lib/siteData";
+import { SITE, SERVICE_PILLARS } from "@/lib/siteData";
 import { Phone, Mail, MapPin, Youtube } from "lucide-react";
 import AlarmComLogo from "@/components/AlarmComLogo";
 
@@ -46,15 +46,7 @@ export default function Footer() {
             <h3 className="font-heading font-semibold text-sm uppercase tracking-wider text-white/90 mb-4">Services</h3>
             <ul className="space-y-2.5">
               {[
-                { label: "Hosted PBX Systems", href: "/services/voip" },
-                { label: "Security Camera Installation", href: "/services/video-surveillance" },
-                { label: "Fire Alarm Systems", href: "/services/fire-alarm-systems" },
-                { label: "Access Control", href: "/services/access-control" },
-                { label: "Intrusion Detection", href: "/services/intrusion-detection" },
-                { label: "LEDConnect AI Voice", href: "/services/ai-voice-agent" },
-                { label: "Digital Signage", href: "/services/digital-signage" },
-                { label: "Fiber Optic Cabling", href: "/services/fiber-optic" },
-                { label: "Senior Care & Wellness Monitoring", href: "/services/senior-care-wellness" },
+                ...SERVICE_PILLARS,
                 { label: "Case Studies", href: "/case-studies" },
                 { label: "Client Testimonials", href: "/testimonials" },
                 { label: "Live Camera Feeds", href: "/live-cameras" },
@@ -148,73 +140,6 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* LocalBusiness Schema */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "LocalBusiness",
-            name: "You Need L.E.D.",
-            description: "Professional security camera installation, VoIP phone systems, access control, and fire alarm systems in South Jersey.",
-            url: SITE.url,
-            telephone: SITE.phone,
-            email: SITE.email,
-            address: {
-              "@type": "PostalAddress",
-              streetAddress: SITE.address.street,
-              addressLocality: SITE.address.city,
-              addressRegion: SITE.address.state,
-              postalCode: SITE.address.zip,
-              addressCountry: "US",
-            },
-            geo: {
-              "@type": "GeoCoordinates",
-              latitude: 39.3398,
-              longitude: -74.5774,
-            },
-            openingHoursSpecification: [
-              { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday"], opens: "08:00", closes: "18:00" },
-              { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "09:00", closes: "14:00" },
-            ],
-            priceRange: "$$",
-            image: SITE.url + "/og-image.jpg",
-            sameAs: [SITE.social.facebook, SITE.social.instagram, SITE.social.google, SITE.social.youtube],
-            areaServed: [
-              { "@type": "State", name: "New Jersey" },
-              { "@type": "State", name: "Pennsylvania" },
-              { "@type": "State", name: "Delaware" },
-              { "@type": "State", name: "Maryland" },
-            ],
-            aggregateRating: {
-              "@type": "AggregateRating",
-              ratingValue: "5.0",
-              reviewCount: "33",
-              bestRating: "5",
-              worstRating: "1",
-            },
-            hasCredential: {
-              "@type": "EducationalOccupationalCredential",
-              credentialCategory: "license",
-              name: "NJ DCA License",
-              identifier: "34BF00056900",
-            },
-            hasOfferCatalog: {
-              "@type": "OfferCatalog",
-              name: "Security & Technology Services",
-              itemListElement: [
-                { "@type": "Offer", itemOffered: { "@type": "Service", name: "Security Camera Installation" } },
-                { "@type": "Offer", itemOffered: { "@type": "Service", name: "VoIP Phone Systems" } },
-                { "@type": "Offer", itemOffered: { "@type": "Service", name: "Access Control Systems" } },
-                { "@type": "Offer", itemOffered: { "@type": "Service", name: "Fire Alarm Systems" } },
-                { "@type": "Offer", itemOffered: { "@type": "Service", name: "Intrusion Detection" } },
-                { "@type": "Offer", itemOffered: { "@type": "Service", name: "Jobsite Security" } },
-                { "@type": "Offer", itemOffered: { "@type": "Service", name: "LEDConnect AI Voice Agent" } },
-              ],
-            },
-          }),
-        }}
-      />
     </footer>
   );
 }

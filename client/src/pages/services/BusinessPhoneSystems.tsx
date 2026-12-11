@@ -8,6 +8,7 @@ import {
   CheckCircle2, ArrowRight, DollarSign, Zap
 } from "lucide-react";
 import { FadeIn, StaggerContainer, StaggerItem } from "@/components/animations";
+import { YEARS_EXPERIENCE_LABEL, LICENSE_YEAR, FOUNDED_YEAR } from "@/lib/business";
 
 export default function BusinessPhoneSystems() {
   return (
@@ -25,19 +26,7 @@ export default function BusinessPhoneSystems() {
         "serviceType": "Business VoIP Phone System Installation",
         "name": "Business Phone Systems South Jersey",
         "description": "Hosted VoIP business phone systems with local installation, AI receptionist, and 24/7 support for South Jersey businesses.",
-        "provider": {
-          "@type": "LocalBusiness",
-          "name": SITE.name,
-          "telephone": SITE.phone,
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "199 New Rd Ste 61",
-            "addressLocality": "Linwood",
-            "addressRegion": "NJ",
-            "postalCode": "08221"
-          },
-          "url": SITE.url,
-        },
+                "provider": { "@id": `${SITE.url}/#organization` },
         "areaServed": [
           "South Jersey", "Atlantic County NJ", "Cape May County NJ",
           "Camden County NJ", "Gloucester County NJ",
@@ -109,7 +98,7 @@ export default function BusinessPhoneSystems() {
         heroImage={IMAGES.heroVoip}
         heroSrcSet={IMAGE_SRCSETS.heroVoip}
         primaryCta={{ label: "Get Free Phone System Quote", href: "/contact" }}
-        secondaryCta={{ label: "Call (609) 335-0123", href: "tel:6093350123" }}
+        secondaryCta={{ label: "Call (609) 335-0123", href: "tel:+16093350123" }}
         features={[
           {
             icon: <Cloud className="w-6 h-6" />,
@@ -255,8 +244,8 @@ export default function BusinessPhoneSystems() {
                 },
                 {
                   num: "4",
-                  title: "34 years of low-voltage experience.",
-                  desc: "Derek Weikel has been installing communications systems since 1992. You Need LED has been in business since 2010, licensed since 2004."
+                  title: `${YEARS_EXPERIENCE_LABEL} of low-voltage experience.`,
+                  desc: `Derek Weikel has been licensed and installing communications systems since ${LICENSE_YEAR}. You Need LED has been in business since ${FOUNDED_YEAR}.`
                 },
               ].map((item, i) => (
                 <StaggerItem key={i}>
@@ -321,7 +310,7 @@ export default function BusinessPhoneSystems() {
                   Request Free Assessment <ArrowRight className="w-4 h-4" />
                 </Link>
                 <a
-                  href="tel:6093350123"
+                  href="tel:+16093350123"
                   className="inline-flex items-center gap-2 px-8 py-4 border-2 border-white text-white font-semibold rounded-lg hover:bg-white/10 transition-colors"
                 >
                   <Phone className="w-4 h-4" /> (609) 335-0123

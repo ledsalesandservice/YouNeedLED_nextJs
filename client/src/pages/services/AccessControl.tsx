@@ -4,6 +4,7 @@ import { IMAGES, IMAGE_SRCSETS, SITE } from "@/lib/siteData";
 import SEOHead from "@/components/SEOHead";
 import { KeyRound, Smartphone, Users, Lock, Fingerprint, Cloud, ArrowRight, CheckCircle2 } from "lucide-react";
 import { FadeIn, StaggerContainer, StaggerItem } from "@/components/animations";
+import { YEARS_EXPERIENCE } from "@/lib/business";
 
 export default function AccessControl() {
   return (
@@ -19,7 +20,7 @@ export default function AccessControl() {
         "@type": "Service",
         name: "Access Control System Installation",
         description: "Professional access control installation including RFID card readers, biometric scanners, mobile credentials, and cloud-managed door access for commercial properties in South Jersey.",
-        provider: { "@type": "LocalBusiness", "@id": `${SITE.url}/#organization`, name: SITE.name, url: SITE.url, telephone: SITE.phone },
+        provider: { "@id": `${SITE.url}/#organization` },
         areaServed: [
           { "@type": "State", name: "New Jersey" },
           { "@type": "City", name: "Cherry Hill, NJ" },
@@ -94,7 +95,7 @@ export default function AccessControl() {
                     { stat: "0 sec", label: "To Revoke Access", sub: "Instantly from any device" },
                     { stat: "100%", label: "Audit Trail", sub: "Every entry logged with timestamp" },
                     { stat: "CDVI", label: "& Alarm.com", sub: "Authorized dealer" },
-                    { stat: "15+", label: "Years Experience", sub: "NJ DCA Licensed" },
+                    { stat: String(YEARS_EXPERIENCE), label: "Years Experience", sub: "NJ DCA Licensed" },
                   ].map((s) => (
                     <div key={s.label} className="bg-slate-50 rounded-xl p-5 text-center">
                       <div className="font-heading text-2xl font-extrabold text-[#0e319a] mb-1">{s.stat}</div>

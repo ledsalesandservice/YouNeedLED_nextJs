@@ -11,6 +11,7 @@ import { SERVICE_AREA_TOWNS } from "@/lib/serviceAreaData";
 import type { ServiceAreaTown } from "@/lib/serviceAreaData";
 import { SITE } from "@/lib/siteData";
 import SEOHead from "@/components/SEOHead";
+import { YEARS_EXPERIENCE_LABEL, YEARS_EXPERIENCE_TEXT, GOOGLE_RATING } from "@/lib/business";
 import {
   Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink,
   BreadcrumbPage, BreadcrumbSeparator,
@@ -167,7 +168,7 @@ export default function LocationPage() {
             {location.proximity && (
               <span className="flex items-center gap-2"><MapPin className="w-4 h-4 text-[#f97015]" /> {location.proximity}</span>
             )}
-            <span className="flex items-center gap-2"><Star className="w-4 h-4 text-[#f97015]" /> 34 Years Experience</span>
+            <span className="flex items-center gap-2"><Star className="w-4 h-4 text-[#f97015]" /> {YEARS_EXPERIENCE_LABEL} Experience</span>
             <span className="flex items-center gap-2"><Shield className="w-4 h-4 text-[#0e319a]" /> 24/7 Monitoring Available</span>
           </div>
         </div>
@@ -442,46 +443,24 @@ export default function LocationPage() {
         </div>
       </section>
 
-      {/* LocalBusiness Schema with Service Area, AggregateRating, and Credentials */}
+      {/* Service Schema — describes the service in this area.
+          The business itself is defined once in client/index.html (@id #organization). */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "LocalBusiness",
-            name: "You Need L.E.D.",
-            description: `Professional security and technology services in ${location.name}${!isRegion ? `, ${location.state}` : ""}. NJ DCA Licensed. 34 years of industry experience. 5.0 stars on Google.`,
-            url: `${SITE.url}/locations/${location.slug}`,
-            telephone: SITE.phone,
-            email: SITE.email,
-            image: `${SITE.url}/logo-192.png`,
-            logo: `${SITE.url}/logo-192.png`,
-            foundingDate: "2010",
-            address: {
-              "@type": "PostalAddress",
-              streetAddress: SITE.address.street,
-              addressLocality: SITE.address.city,
-              addressRegion: SITE.address.state,
-              postalCode: SITE.address.zip,
-              addressCountry: "US",
-            },
-            geo: { "@type": "GeoCoordinates", latitude: 39.3398, longitude: -74.5774 },
+            "@type": "Service",
+            "@id": `${SITE.url}/locations/${location.slug}#service`,
+            name: `Security & Technology Services in ${location.name}${!isRegion ? `, ${location.state}` : ""}`,
+            serviceType: "Security system installation",
+            description: `Security cameras, access control, alarms, fire alarm systems, VoIP phone systems and digital signage in ${location.name}${!isRegion ? `, ${location.state}` : ""}. NJ DCA Licensed.`,
+            provider: { "@id": `${SITE.url}/#organization` },
             areaServed: {
               "@type": isCounty ? "AdministrativeArea" : "City",
               name: `${location.name}${!isRegion ? `, ${location.state}` : ""}`,
             },
-            priceRange: "$$",
-            aggregateRating: {
-              "@type": "AggregateRating",
-              ratingValue: "5.0",
-              reviewCount: "33",
-              bestRating: "5",
-            },
-            hasCredential: [
-              { "@type": "EducationalOccupationalCredential", credentialCategory: "license", name: "NJ DCA Security License", identifier: "34BF00056900" },
-              { "@type": "EducationalOccupationalCredential", credentialCategory: "license", name: "NJ DCA Fire Alarm License", identifier: "34FA00102800" },
-            ],
-            sameAs: [SITE.social.facebook, SITE.social.instagram, SITE.social.google, SITE.social.youtube],
+            url: `${SITE.url}/locations/${location.slug}`,
           }),
         }}
       />
@@ -545,7 +524,7 @@ export default function LocationPage() {
               {
                 "@type": "Question",
                 name: `What security services do you offer in ${location.name}?`,
-                acceptedAnswer: { "@type": "Answer", text: `In ${location.name}, You Need L.E.D. offers: 4K security camera installation, access control systems (RFID, biometric, mobile credentials), NFPA 72 fire alarm systems, intrusion detection with 24/7 monitoring, hosted VoIP phone systems, jobsite security cameras, digital signage, and LEDConnect AI Voice Agents. All services are backed by our NJ DCA license and 34 years of industry experience.` },
+                acceptedAnswer: { "@type": "Answer", text: `In ${location.name}, You Need L.E.D. offers: 4K security camera installation, access control systems (RFID, biometric, mobile credentials), NFPA 72 fire alarm systems, intrusion detection with 24/7 monitoring, hosted VoIP phone systems, jobsite security cameras, digital signage, and LEDConnect AI Voice Agents. All services are backed by our NJ DCA license and ${YEARS_EXPERIENCE_TEXT} of industry experience.` },
               },
             ],
           }),

@@ -19,7 +19,7 @@ export default function IntrusionDetection() {
       "@type": "Service",
       name: "Intrusion Detection & Alarm System Installation",
       description: "Commercial and residential intrusion detection systems with 24/7 central station monitoring, video verification, and mobile alerts. NJ DCA Licensed installation in South Jersey.",
-      provider: { "@type": "LocalBusiness", name: SITE.name, url: SITE.url, telephone: SITE.phone },
+      provider: { "@id": `${SITE.url}/#organization` },
       areaServed: ["South Jersey", "Cherry Hill NJ", "Voorhees NJ", "Egg Harbor Township NJ"],
       serviceType: "Intrusion Detection Installation",
       url: `${SITE.url}/services/intrusion-detection`,

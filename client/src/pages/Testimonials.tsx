@@ -7,6 +7,7 @@ import { Link } from "wouter";
 import { SITE, TESTIMONIALS } from "@/lib/siteData";
 import SEOHead from "@/components/SEOHead";
 import { Star, Phone, ArrowRight, ExternalLink, Shield, Award } from "lucide-react";
+import { GOOGLE_RATING, GOOGLE_REVIEW_COUNT, YEARS_EXPERIENCE_LABEL, YEARS_EXPERIENCE_TEXT, YEARS_IN_BUSINESS, CLIENT_COUNT_LABEL } from "@/lib/business";
 
 const STAR_RATING = 5;
 
@@ -14,8 +15,8 @@ export default function Testimonials() {
   return (
     <>
       <SEOHead
-        title="Client Reviews & Testimonials | 5.0 Stars | You Need L.E.D. South Jersey"
-        description="Read verified Google reviews from 33+ satisfied clients across South Jersey. You Need L.E.D. is NJ DCA Licensed with 15+ years of experience. 5.0 stars. Call (609) 335-0123."
+        title={`Client Reviews & Testimonials | ${GOOGLE_RATING} Stars | You Need L.E.D. South Jersey`}
+        description={`Read verified Google reviews from ${GOOGLE_REVIEW_COUNT}+ satisfied clients across South Jersey. You Need L.E.D. is NJ DCA Licensed with ${YEARS_EXPERIENCE_TEXT} of experience. ${GOOGLE_RATING} stars. Call (609) 335-0123.`}
         canonical="/testimonials"
       />
 
@@ -24,28 +25,6 @@ export default function Testimonials() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify([
-            {
-              "@context": "https://schema.org",
-              "@type": "LocalBusiness",
-              "@id": `${SITE.url}/#organization`,
-              name: SITE.name,
-              url: SITE.url,
-              telephone: SITE.phone,
-              aggregateRating: {
-                "@type": "AggregateRating",
-                ratingValue: "5.0",
-                reviewCount: "33",
-                bestRating: "5",
-                worstRating: "1",
-              },
-              review: TESTIMONIALS.map((t) => ({
-                "@type": "Review",
-                reviewBody: t.quote,
-                reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
-                author: { "@type": "Person", name: t.name },
-                publisher: { "@type": "Organization", name: "Google" },
-              })),
-            },
             // Individual Review entities for richer indexing
             ...TESTIMONIALS.map((t) => ({
               "@context": "https://schema.org",
@@ -53,13 +32,7 @@ export default function Testimonials() {
               reviewBody: t.quote,
               reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
               author: { "@type": "Person", name: t.name },
-              itemReviewed: {
-                "@type": "LocalBusiness",
-                "@id": `${SITE.url}/#organization`,
-                name: SITE.name,
-                url: SITE.url,
-                telephone: SITE.phone,
-              },
+              itemReviewed: { "@id": `${SITE.url}/#organization` },
               publisher: { "@type": "Organization", name: "Google" },
             })),
           ]),
@@ -74,12 +47,12 @@ export default function Testimonials() {
             What Our Clients Say
           </h1>
           <p className="text-lg text-white/80 max-w-2xl mx-auto mb-8">
-            Over 33 verified 5-star Google reviews from South Jersey homeowners and businesses. Real clients, real results.
+            Over {GOOGLE_REVIEW_COUNT} verified 5-star Google reviews from South Jersey homeowners and businesses. Real clients, real results.
           </p>
           {/* Aggregate rating badge */}
           <div className="inline-flex items-center gap-3 bg-white/10 border border-white/20 rounded-2xl px-6 py-4">
             <div className="text-center">
-              <div className="font-heading text-4xl font-extrabold text-white">5.0</div>
+              <div className="font-heading text-4xl font-extrabold text-white">{GOOGLE_RATING}</div>
               <div className="flex gap-0.5 mt-1 justify-center">
                 {[...Array(5)].map((_, i) => (
                   <Star key={i} className="w-4 h-4 fill-[#f97015] text-[#f97015]" />
@@ -87,7 +60,7 @@ export default function Testimonials() {
               </div>
             </div>
             <div className="border-l border-white/20 pl-3 text-left">
-              <div className="text-white font-semibold text-sm">33+ Reviews</div>
+              <div className="text-white font-semibold text-sm">{GOOGLE_REVIEW_COUNT}+ Reviews</div>
               <div className="text-white text-xs">on Google</div>
             </div>
           </div>
@@ -100,8 +73,8 @@ export default function Testimonials() {
           <div className="flex flex-wrap justify-center gap-6">
             {[
               { icon: <Shield className="w-5 h-5 text-[#0e319a]" />, text: "NJ DCA Licensed #34BF00056900" },
-              { icon: <Award className="w-5 h-5 text-[#0e319a]" />, text: "15+ Years in Business" },
-              { icon: <Star className="w-5 h-5 fill-[#f97015] text-[#f97015]" />, text: "5.0 Stars — 33+ Reviews" },
+              { icon: <Award className="w-5 h-5 text-[#0e319a]" />, text: `${YEARS_IN_BUSINESS} Years in Business` },
+              { icon: <Star className="w-5 h-5 fill-[#f97015] text-[#f97015]" />, text: `${GOOGLE_RATING} Stars — ${GOOGLE_REVIEW_COUNT}+ Reviews` },
             ].map((b) => (
               <div key={b.text} className="flex items-center gap-2 text-sm text-slate-700 font-medium">
                 {b.icon}
@@ -148,7 +121,7 @@ export default function Testimonials() {
           {/* Google CTA */}
           <div className="mt-12 text-center">
             <p className="text-slate-600 mb-4 text-sm">
-              These are just a few of our 33+ verified Google reviews. Read them all on our Google Business Profile.
+              These are just a few of our {GOOGLE_REVIEW_COUNT}+ verified Google reviews. Read them all on our Google Business Profile.
             </p>
             <a
               href="https://g.page/youneedled"
@@ -156,7 +129,7 @@ export default function Testimonials() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 py-3 bg-white border border-slate-200 text-slate-800 font-semibold rounded-lg hover:border-[#0e319a] hover:text-[#0e319a] transition-colors text-sm"
             >
-              See All 33+ Reviews on Google <ExternalLink className="w-4 h-4" />
+              See All {GOOGLE_REVIEW_COUNT}+ Reviews on Google <ExternalLink className="w-4 h-4" />
             </a>
           </div>
         </div>
@@ -175,7 +148,7 @@ export default function Testimonials() {
                 body: "We hold NJ DCA License #34BF00056900 (security) and #34FA00102800 (fire alarm). Every installation meets state code requirements — protecting your property and your liability.",
               },
               {
-                heading: "15+ Years of Local Experience",
+                heading: `${YEARS_EXPERIENCE_LABEL} of Local Experience`,
                 body: "Founded in 2010, we've served 500+ clients across Atlantic, Cape May, Camden, Burlington, Gloucester, Ocean, and Cumberland counties. We know South Jersey's commercial and residential landscape.",
               },
               {
@@ -200,7 +173,7 @@ export default function Testimonials() {
       <section className="py-16 bg-gradient-to-r from-[#0e319a] to-[#1a42b8]">
         <div className="container text-center">
           <h2 className="font-heading text-2xl sm:text-3xl font-bold text-white mb-4">
-            Ready to Join Our 500+ Satisfied Clients?
+            Ready to Join Our {CLIENT_COUNT_LABEL}?
           </h2>
           <p className="text-white/80 mb-8 max-w-lg mx-auto">
             Get a free consultation from South Jersey's most trusted NJ DCA Licensed security and technology team.

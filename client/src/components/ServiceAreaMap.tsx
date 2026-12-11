@@ -7,6 +7,7 @@
  * Color-coded: Fire Alarm (red), CCTV (blue), Access Control (green), Low Voltage (amber).
  */
 import { MapPin } from "lucide-react";
+import { YEARS_EXPERIENCE } from "@/lib/business";
 
 interface ServiceLocation {
   town: string;
@@ -110,7 +111,7 @@ export default function ServiceAreaMap() {
         {[
           { value: "200+", label: "Jobs Mapped" },
           { value: "4", label: "Service Types" },
-          { value: "15+", label: "Years Serving NJ" },
+          { value: String(YEARS_EXPERIENCE), label: "Years Serving NJ" },
           { value: "500+", label: "Satisfied Clients" },
         ].map((stat) => (
           <div

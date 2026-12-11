@@ -173,28 +173,9 @@ export default function BlogPost() {
               name: "Derek Weikel",
               jobTitle: "Owner & Lead Technician",
               url: `${SITE.url}/about`,
-              worksFor: { "@type": "Organization", name: SITE.name, url: SITE.url },
+              worksFor: { "@id": `${SITE.url}/#organization` },
             },
-            publisher: {
-              "@type": "Organization",
-              name: SITE.name,
-              url: SITE.url,
-              telephone: SITE.phone,
-              address: {
-                "@type": "PostalAddress",
-                streetAddress: "199 New Rd Ste 61",
-                addressLocality: "Linwood",
-                addressRegion: "NJ",
-                postalCode: "08221",
-                addressCountry: "US",
-              },
-              logo: {
-                "@type": "ImageObject",
-                url: `${SITE.url}/logo-192.png`,
-                width: 300,
-                height: 60,
-              },
-            },
+            publisher: { "@id": `${SITE.url}/#organization` },
             image: {
               "@type": "ImageObject",
               url: post.image.startsWith('http') ? post.image : `${SITE.url}${post.image}`,
@@ -223,7 +204,7 @@ export default function BlogPost() {
             },
             // copyrightYear and copyrightHolder strengthen E-E-A-T signals
             copyrightYear: new Date(post.date).getFullYear(),
-            copyrightHolder: { "@type": "Organization", name: SITE.name, url: SITE.url },
+            copyrightHolder: { "@id": `${SITE.url}/#organization` },
           }),
         }}
       />
@@ -261,7 +242,7 @@ export default function BlogPost() {
               author: {
                 "@type": "Person",
                 name: "Derek Weikel",
-                worksFor: { "@type": "Organization", name: SITE.name, url: SITE.url },
+                worksFor: { "@id": `${SITE.url}/#organization` },
               },
               publisher: { "@type": "Organization", name: SITE.name, url: SITE.url },
               step: post.howToSteps.map((s, i) => ({

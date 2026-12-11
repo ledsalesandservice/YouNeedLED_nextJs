@@ -27,7 +27,7 @@ export default function AiVoiceAgent() {
         "@type": "Service",
         name: "LEDConnect AI Voice Agent",
         description: "AI-powered virtual receptionist that answers calls 24/7, blocks spam, captures leads, and books appointments for South Jersey businesses. Never miss a call again.",
-        provider: { "@type": "LocalBusiness", name: SITE.name, url: SITE.url, telephone: SITE.phone },
+        provider: { "@id": `${SITE.url}/#organization` },
         areaServed: ["South Jersey", "Delaware Valley", "Cherry Hill NJ", "Voorhees NJ", "Egg Harbor Township NJ"],
         serviceType: "AI Voice Agent",
         url: `${SITE.url}/services/ai-voice-agent`,

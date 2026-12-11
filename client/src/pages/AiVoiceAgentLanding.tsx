@@ -29,7 +29,7 @@ export default function AiVoiceAgentLanding() {
         "@type": "Service",
         name: "LEDConnect AI Voice Agent",
         description: "AI voice agent that answers every business call 24/7, resolves routine Tier-1 requests, captures leads, and converts live calls into structured PSA tickets for service desks and local businesses.",
-        provider: { "@type": "LocalBusiness", name: SITE.name, url: SITE.url, telephone: SITE.phone },
+        provider: { "@id": `${SITE.url}/#organization` },
         areaServed: ["South Jersey", "Delaware Valley", "Atlantic County NJ"],
         serviceType: "AI Voice Agent",
         url: `${SITE.url}/ai-voice-agent`,

@@ -4,6 +4,7 @@ import SEOHead from "@/components/SEOHead";
 import { Cable, Zap, Wrench, Shield, Clock, Building2, ArrowRight } from "lucide-react";
 import { Link } from "wouter";
 import { FadeIn, StaggerContainer, StaggerItem } from "@/components/animations";
+import { FOUNDED_YEAR, LICENSE_YEAR, YEARS_EXPERIENCE_TEXT } from "@/lib/business";
 
 export default function FiberOptic() {
   return (
@@ -22,12 +23,7 @@ export default function FiberOptic() {
             name: "Fiber Optic Installation & Termination",
             description:
               "Professional fiber optic cable installation, fusion splicing, termination, and emergency repair for commercial buildings, campgrounds, warehouses, and multi-building complexes throughout South Jersey.",
-            provider: {
-              "@type": "LocalBusiness",
-              name: SITE.name,
-              url: SITE.url,
-              telephone: SITE.phone,
-            },
+                        provider: { "@id": `${SITE.url}/#organization` },
             areaServed: [
               "South Jersey",
               "Atlantic County NJ",
@@ -113,7 +109,7 @@ export default function FiberOptic() {
           },
           {
             q: "Are you licensed to install fiber optic cabling in New Jersey?",
-            a: "Yes. You Need L.E.D. is NJ DCA Licensed (#34BF00056900), fully bonded and insured for commercial low-voltage and fiber optic installation throughout New Jersey. We have been serving South Jersey since 2010. Owner Derek Weikel brings 34 years of industry experience.",
+            a: `Yes. You Need L.E.D. is NJ DCA Licensed (#34BF00056900), fully bonded and insured for commercial low-voltage and fiber optic installation throughout New Jersey. We have been serving South Jersey since ${FOUNDED_YEAR}. Owner Derek Weikel has been licensed and installing systems since ${LICENSE_YEAR}, bringing ${YEARS_EXPERIENCE_TEXT} of industry experience.`,
           },
           {
             q: "How long does a commercial fiber optic installation take?",

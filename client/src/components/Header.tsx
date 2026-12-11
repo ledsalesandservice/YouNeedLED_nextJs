@@ -7,6 +7,7 @@ import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { SITE, NAV_ITEMS } from "@/lib/siteData";
 import { Phone, Menu, X, ChevronDown } from "lucide-react";
+import { YEARS_IN_BUSINESS } from "@/lib/business";
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -19,7 +20,7 @@ export default function Header() {
       <div className="bg-[#0e319a] text-white text-sm">
         <div className="container flex items-center justify-between py-2 gap-4 flex-wrap">
           <div className="flex items-center gap-4 flex-wrap">
-            <span className="font-medium">15+ Years in Business</span>
+            <span className="font-medium">{YEARS_IN_BUSINESS} Years in Business</span>
             <span className="hidden sm:inline text-white/60">|</span>
             <span className="hidden sm:inline">{SITE.license}</span>
           </div>

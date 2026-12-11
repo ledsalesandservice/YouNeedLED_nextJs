@@ -115,6 +115,14 @@ try {
   indexHtml = readFileSync(indexPath, "utf-8");
 } catch {}
 
+// Pre-rendered homepage (see scripts/prerender-static.sh). Served for "/" so the
+// root document ships with a real H1 and body copy instead of a JS-only shell.
+const homePrerenderPath = path.join(staticPath, "prerender", "home.html");
+let homePrerenderHtml = "";
+try {
+  homePrerenderHtml = readFileSync(homePrerenderPath, "utf-8");
+} catch {}
+
 app.get("*", (req: Request, res: Response) => {
   // Enforce canonical host and path consolidation (must run first)
   if (enforceCanonical(req, res)) return;
@@ -123,6 +131,12 @@ app.get("*", (req: Request, res: Response) => {
   const redirect = REDIRECTS[req.path];
   if (redirect) {
     return res.redirect(301, redirect);
+  }
+
+  // Serve the pre-rendered homepage when available (crawler/no-JS friendly).
+  if (req.path === "/" && homePrerenderHtml) {
+    res.setHeader("Content-Type", "text/html; charset=utf-8");
+    return res.status(200).send(homePrerenderHtml);
   }
 
   let html = indexHtml;

@@ -109,10 +109,7 @@ const app = express();
 const staticPath = path.resolve(process.cwd(), "dist", "public");
 app.use(express.static(staticPath, { index: false }));
 
-// shell.html is the original Vite shell, kept by scripts/apply-prerender-home.mjs
-// after the pre-rendered homepage replaces index.html.
-const shellPath = path.join(staticPath, "shell.html");
-const indexPath = existsSync(shellPath) ? shellPath : path.join(staticPath, "index.html");
+const indexPath = path.join(staticPath, "index.html");
 let indexHtml = "";
 try {
   indexHtml = readFileSync(indexPath, "utf-8");

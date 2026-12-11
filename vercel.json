@@ -5,7 +5,7 @@
   "framework": null,
   "functions": {
     "api/index.ts": {
-      "includeFiles": "dist/public/{index.html,shell.html}"
+      "includeFiles": "dist/public/index.html"
     }
   },
   "headers": [
@@ -134,6 +134,10 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/",
+      "destination": "/prerender/home.html"
+    },
     {
       "source": "/review",
       "destination": "/review/index.html"

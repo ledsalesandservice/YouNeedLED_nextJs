@@ -6,6 +6,18 @@ import { motion, useInView, useMotionValue, useSpring, AnimatePresence } from "f
 import { useRef, useEffect } from "react";
 import { useLocation } from "wouter";
 
+/* Reduced-motion / prerender detection: when motion is off (or a snapshot is
+ * being taken) every reveal renders in its final visible state, so nothing is
+ * hidden from crawlers or baked at opacity 0. */
+const prefersReducedMotion = () => {
+  if (typeof window === "undefined") return true; // server / prerender
+  if ((window as any).__PRERENDER__) return true;
+  return (
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+};
+
 /* ── Fade + slide up on scroll ── */
 export function FadeIn({
   children,
@@ -19,10 +31,11 @@ export function FadeIn({
   className?: string;
 }) {
   const offsets = { up: { y: 32 }, down: { y: -32 }, left: { x: 32 }, right: { x: -32 }, none: {} };
+  const still = prefersReducedMotion();
   return (
     <motion.div
-      initial={{ opacity: 0, ...offsets[direction] }}
-      whileInView={{ opacity: 1, x: 0, y: 0 }}
+      initial={still ? false : { opacity: 0, ...offsets[direction] }}
+      whileInView={still ? undefined : { opacity: 1, x: 0, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.55, delay, ease: [0.25, 0.46, 0.45, 0.94] }}
       className={className}
@@ -44,8 +57,8 @@ export function StaggerContainer({
 }) {
   return (
     <motion.div
-      initial="hidden"
-      whileInView="show"
+      initial={prefersReducedMotion() ? false : "hidden"}
+      whileInView={prefersReducedMotion() ? undefined : "show"}
       viewport={{ once: true, margin: "-60px" }}
       variants={{
         hidden: {},
@@ -68,7 +81,7 @@ export function StaggerItem({
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 24 },
+        hidden: prefersReducedMotion() ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 },
         show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] } },
       }}
       className={className}
@@ -91,7 +104,7 @@ export function CountUp({
   className?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const motionValue = useMotionValue(0);
+  const motionValue = useMotionValue(value);
   const spring = useSpring(motionValue, { duration: 1800, bounce: 0 });
   const isInView = useInView(ref, { once: true, margin: "-40px" });
 
@@ -105,7 +118,9 @@ export function CountUp({
     });
   }, [spring, prefix, suffix]);
 
-  return <span ref={ref} className={className}>{prefix}0{suffix}</span>;
+  // Render the final value up front: snapshots, crawlers and no-JS visitors must
+  // never see 0 (or a mid-animation number). The spring only tweaks it visually.
+  return <span ref={ref} className={className}>{`${prefix}${value}${suffix}`}</span>;
 }
 
 /* ── Page transition wrapper ── */

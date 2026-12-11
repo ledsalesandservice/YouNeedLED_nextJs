@@ -43,48 +43,6 @@ const FEATURED_NJ_TOWNS = [
  * On mount it counts up from 0 — but only when the visitor has NOT asked for
  * reduced motion.
  */
-function StatCount({ value, suffix = "" }: { value: number; suffix?: string }) {
-  const [display, setDisplay] = useState(() => `${value}${suffix}`);
-
-  useEffect(() => {
-    const final = `${value}${suffix}`;
-    const reduceMotion =
-      typeof window !== "undefined" &&
-      typeof window.matchMedia === "function" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (reduceMotion) {
-      setDisplay(final);
-      return;
-    }
-
-    const duration = 1200;
-    let frame = 0;
-    let start: number | null = null;
-
-    const tick = (now: number) => {
-      if (start === null) start = now;
-      const progress = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setDisplay(`${Math.round(value * eased)}${suffix}`);
-      if (progress < 1) frame = requestAnimationFrame(tick);
-      else setDisplay(final);
-    };
-
-    // Safety net: rAF stalls in background/hidden tabs, so always settle on the
-    // real number even if the animation never runs.
-    const guard = window.setTimeout(() => setDisplay(final), duration + 400);
-
-    frame = requestAnimationFrame(tick);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.clearTimeout(guard);
-    };
-  }, [value, suffix]);
-
-  return <>{display}</>;
-}
-
 const iconMap: Record<string, React.ReactNode> = {
   Camera: <Camera className="w-6 h-6" />,
   KeyRound: <KeyRound className="w-6 h-6" />,
@@ -394,9 +352,9 @@ export default function Home() {
           </div>
           <StaggerContainer className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-14">
             {[
-              { icon: <Award className="w-7 h-7" />, stat: `${YEARS_EXPERIENCE}+ Years`, count: YEARS_EXPERIENCE, suffix: "+", label: "Years Experience", desc: "Derek's hands-on industry expertise since 1992" },
+              { icon: <Award className="w-7 h-7" />, stat: `${YEARS_EXPERIENCE}+ Years`, label: "Years Experience", desc: "Derek's hands-on industry expertise since 1992" },
               { icon: <Clock className="w-7 h-7" />, stat: "24/7", count: null, suffix: "", label: "Support Available", desc: "Round-the-clock emergency response" },
-              { icon: <Users className="w-7 h-7" />, stat: "500+ Satisfied Clients", count: 500, suffix: "+", label: "Satisfied Clients", desc: "500+ Satisfied Clients across the tri-state area" },
+              { icon: <Users className="w-7 h-7" />, stat: "500+", label: "Satisfied Clients", desc: "500+ Satisfied Clients across the tri-state area" },
               { icon: <Shield className="w-7 h-7" />, stat: "NJ DCA", count: null, suffix: "", label: "Licensed", desc: "Fully licensed and insured contractor" },
             ].map((item) => (
               <StaggerItem key={item.label}>
@@ -405,9 +363,7 @@ export default function Home() {
                     {item.icon}
                   </div>
                   <div className="font-heading text-3xl font-extrabold text-[#0e319a] mb-1">
-                    {item.count !== null
-                      ? <StatCount value={item.count} suffix={item.suffix} />
-                      : item.stat}
+                    {item.stat}
                   </div>
                   <div className="font-heading text-sm font-semibold text-slate-900 mb-1">{item.label}</div>
                   <p className="text-xs text-slate-500">{item.desc}</p>

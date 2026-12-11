@@ -41,8 +41,11 @@ for r in "${ROUTES[@]}"; do
   dir="$OUT${r}"
   mkdir -p "$dir"
   tmp="$(mktemp)"
+  # --force-prefers-reduced-motion makes every animated counter settle on its
+  # final value, so a snapshot can never capture an in-progress animation.
   "$CHROME" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage \
-    --virtual-time-budget=9000 --dump-dom "${BASE}${r}" > "$tmp" 2>/dev/null || true
+    --force-prefers-reduced-motion --virtual-time-budget=12000 \
+    --dump-dom "${BASE}${r}" > "$tmp" 2>/dev/null || true
   bytes=$(wc -c < "$tmp")
   if [ "$bytes" -lt 20000 ]; then
     echo "SKIP $r (only ${bytes} bytes — render failed, keeping previous file)" >&2
@@ -57,6 +60,11 @@ for r in "${ROUTES[@]}"; do
   fi
   # strip build-only source-location attributes (bloat + leaks file paths)
   sed -i -E 's/ data-loc="[^"]*"//g' "$tmp"
+  if grep -qE '(>| )(20|289)\+' "$tmp"; then
+    echo "SKIP $r (snapshot captured a mid-animation counter)" >&2
+    rm -f "$tmp"
+    continue
+  fi
   mv "$tmp" "$dir/index.html"
   echo "ok $r (${bytes} bytes)"
 done

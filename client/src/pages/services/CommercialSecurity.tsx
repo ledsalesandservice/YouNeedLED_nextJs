@@ -6,7 +6,7 @@ import { Link } from "wouter";
 import SEOHead from "@/components/SEOHead";
 import { SITE, IMAGES, IMAGE_SRCSETS } from "@/lib/siteData";
 import { Camera, KeyRound, Flame, ShieldAlert, HardHat, Building2, ArrowRight, Phone, CheckCircle2, ChevronDown } from "lucide-react";
-import { FOUNDED_YEAR, LICENSE_YEAR, YEARS_EXPERIENCE, YEARS_EXPERIENCE_TEXT, YEARS_IN_BUSINESS, GOOGLE_RATING, GOOGLE_REVIEW_COUNT, GOOGLE_REVIEWS_TEXT, CLIENT_COUNT_LABEL } from "@/lib/business";
+import { CLIENT_COUNT_LABEL, FOUNDED_YEAR, GOOGLE_RATING, GOOGLE_REVIEWS_TEXT, GOOGLE_REVIEW_COUNT, LICENSE_YEAR, YEARS_EXPERIENCE, YEARS_EXPERIENCE_LABEL, YEARS_EXPERIENCE_TEXT } from "@/lib/business";
 
 const faqs = [
   { q: "How much does a commercial security system cost in South Jersey?", a: "Commercial security system costs vary based on property size, number of cameras, access control points, and monitoring requirements. A basic business camera system starts around $2,500–$5,000 installed. A full solution with cameras, access control, and alarm monitoring typically runs $5,000–$20,000+ for mid-size commercial properties. You Need L.E.D. provides free on-site assessments and detailed quotes — call (609) 335-0123." },
@@ -129,7 +129,7 @@ export default function CommercialSecurity() {
             {[
               "NJ DCA Licensed & Insured (34BF00056900)",
               "Fire Alarm Licensed (34FA00102800)",
-              `${YEARS_IN_BUSINESS} Years in Business`,
+              `${YEARS_EXPERIENCE_LABEL} Experience`,
               CLIENT_COUNT_LABEL,
               `${GOOGLE_RATING} Star Google Rating`,
               "24/7 Emergency Support",

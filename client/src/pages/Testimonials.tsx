@@ -7,7 +7,7 @@ import { Link } from "wouter";
 import { SITE, TESTIMONIALS } from "@/lib/siteData";
 import SEOHead from "@/components/SEOHead";
 import { Star, Phone, ArrowRight, ExternalLink, Shield, Award } from "lucide-react";
-import { GOOGLE_RATING, GOOGLE_REVIEW_COUNT, YEARS_EXPERIENCE_LABEL, YEARS_EXPERIENCE_TEXT, YEARS_IN_BUSINESS, CLIENT_COUNT_LABEL } from "@/lib/business";
+import { GOOGLE_RATING, GOOGLE_REVIEW_COUNT, YEARS_EXPERIENCE_LABEL, YEARS_EXPERIENCE_TEXT, CLIENT_COUNT_LABEL } from "@/lib/business";
 
 const STAR_RATING = 5;
 
@@ -73,7 +73,7 @@ export default function Testimonials() {
           <div className="flex flex-wrap justify-center gap-6">
             {[
               { icon: <Shield className="w-5 h-5 text-[#0e319a]" />, text: "NJ DCA Licensed #34BF00056900" },
-              { icon: <Award className="w-5 h-5 text-[#0e319a]" />, text: `${YEARS_IN_BUSINESS} Years in Business` },
+              { icon: <Award className="w-5 h-5 text-[#0e319a]" />, text: `${YEARS_EXPERIENCE_LABEL} Experience` },
               { icon: <Star className="w-5 h-5 fill-[#f97015] text-[#f97015]" />, text: `${GOOGLE_RATING} Stars — ${GOOGLE_REVIEW_COUNT}+ Reviews` },
             ].map((b) => (
               <div key={b.text} className="flex items-center gap-2 text-sm text-slate-700 font-medium">

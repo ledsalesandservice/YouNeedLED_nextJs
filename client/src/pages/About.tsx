@@ -5,7 +5,7 @@ import { Link } from "wouter";
 import { SITE, IMAGES, IMAGE_SRCSETS, CERTIFICATIONS } from "@/lib/siteData";
 import SEOHead from "@/components/SEOHead";
 import { Phone, ArrowRight, Award, Users, Clock, Shield, CheckCircle2, MapPin } from "lucide-react";
-import { GOOGLE_RATING, GOOGLE_REVIEW_COUNT, GOOGLE_REVIEWS_TEXT, YEARS_EXPERIENCE, YEARS_IN_BUSINESS, YEARS_EXPERIENCE_LABEL, YEARS_EXPERIENCE_TEXT, CLIENT_COUNT_LABEL } from "@/lib/business";
+import { GOOGLE_RATING, GOOGLE_REVIEW_COUNT, GOOGLE_REVIEWS_TEXT, YEARS_EXPERIENCE, YEARS_EXPERIENCE_LABEL, YEARS_EXPERIENCE_TEXT, CLIENT_COUNT_LABEL } from "@/lib/business";
 
 export default function About() {
   return (
@@ -90,7 +90,6 @@ export default function About() {
             <div className="space-y-6">
               <div className="grid grid-cols-2 gap-4">
                 {[
-                  { icon: <Award className="w-6 h-6" />, stat: String(YEARS_IN_BUSINESS), label: "Years in Business" },
                   { icon: <Users className="w-6 h-6" />, stat: "500+", label: "Clients Served" },
                   { icon: <Clock className="w-6 h-6" />, stat: String(YEARS_EXPERIENCE), label: "Years Experience" },
                   { icon: <Shield className="w-6 h-6" />, stat: `${GOOGLE_RATING}★`, label: "Google Rating" },

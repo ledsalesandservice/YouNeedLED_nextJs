@@ -5,10 +5,7 @@
   "framework": null,
   "functions": {
     "api/index.ts": {
-      "includeFiles": [
-        "dist/public/index.html",
-        "dist/public/shell.html"
-      ]
+      "includeFiles": "dist/public/index.html"
     }
   },
   "headers": [

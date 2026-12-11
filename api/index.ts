@@ -1,6 +1,6 @@
 import express, { Request, Response } from "express";
 import path from "path";
-import { readFileSync, existsSync } from "fs";
+import { readFileSync } from "fs";
 import { fileURLToPath } from "url";
 import { getPageMeta, isKnownPath } from "../server/seoMeta.js";
 
@@ -109,22 +109,10 @@ const app = express();
 const staticPath = path.resolve(process.cwd(), "dist", "public");
 app.use(express.static(staticPath, { index: false }));
 
-// After the build swap, index.html is the pre-rendered homepage and shell.html is
-// the original Vite shell. Use the shell as the base document for API-rendered
-// routes so 404s and meta injection don't inherit homepage body copy.
-const shellPath = path.join(staticPath, "shell.html");
-const indexPath = existsSync(shellPath) ? shellPath : path.join(staticPath, "index.html");
+const indexPath = path.join(staticPath, "index.html");
 let indexHtml = "";
 try {
   indexHtml = readFileSync(indexPath, "utf-8");
-} catch {}
-
-// Pre-rendered homepage (see scripts/prerender-static.sh). Served for "/" so the
-// root document ships with a real H1 and body copy instead of a JS-only shell.
-const homePrerenderPath = path.join(staticPath, "prerender", "home.html");
-let homePrerenderHtml = "";
-try {
-  homePrerenderHtml = readFileSync(homePrerenderPath, "utf-8");
 } catch {}
 
 app.get("*", (req: Request, res: Response) => {
@@ -135,12 +123,6 @@ app.get("*", (req: Request, res: Response) => {
   const redirect = REDIRECTS[req.path];
   if (redirect) {
     return res.redirect(301, redirect);
-  }
-
-  // Serve the pre-rendered homepage when available (crawler/no-JS friendly).
-  if (req.path === "/" && homePrerenderHtml) {
-    res.setHeader("Content-Type", "text/html; charset=utf-8");
-    return res.status(200).send(homePrerenderHtml);
   }
 
   let html = indexHtml;
@@ -154,13 +136,7 @@ app.get("*", (req: Request, res: Response) => {
     }
   }
   const known = isKnownPath(req.path);
-  let injected: string;
-  try {
-    injected = injectMeta(html, req.path, !known);
-  } catch {
-    // Never 500 a page because meta injection failed — send the shell as-is.
-    injected = html;
-  }
+  const injected = injectMeta(html, req.path, !known);
   res.setHeader("Content-Type", "text/html; charset=utf-8");
   res.status(known ? 200 : 404).send(injected);
 });

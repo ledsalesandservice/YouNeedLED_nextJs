@@ -13,7 +13,38 @@ React + Vite + Tailwind website for [youneedled.com](https://youneedled.com). Ho
 
 ```bash
 pnpm install
+git config core.hooksPath .githooks   # one-time: enables the pre-push gates
 pnpm run dev
+```
+
+### Pre-push gates (`.githooks/pre-push`)
+
+Every push runs two checks and blocks on failure:
+
+1. **Accessibility** — axe-core WCAG 2.1/2.2 AA audit. Uses `~/a11y-audit/check-local.sh`
+   when that kit is installed; on a machine without it the gate warns and skips.
+2. **Trust numbers** — `scripts/qa-numbers.sh` (via `scripts/qa_numbers.py`). Fails if the
+   rendered site shows `0`, `20+`, or `289+` counters, or is missing `34+`, `500+`, or
+   `36 verified Google reviews`. Checks the committed pre-rendered snapshots, so it runs
+   before anything reaches Vercel.
+
+Run the number check by hand:
+
+```bash
+bash scripts/qa-numbers.sh          # live site
+LOCAL=1 bash scripts/qa-numbers.sh  # committed snapshots
+```
+
+Override once in an emergency with `git push --no-verify`.
+
+### Pre-rendered pages
+
+Snapshots under `client/public/<route>/index.html` (and `client/public/prerender/home.html`)
+are what crawlers receive. **After changing page copy, regenerate them**, or the old snapshot
+keeps shadowing the new code:
+
+```bash
+bash scripts/prerender-static.sh
 ```
 
 ## Build

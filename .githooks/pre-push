@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# pre-push gate for youneedled.com
+#
+# Runs two checks before anything reaches Vercel:
+#   1. Accessibility (axe-core / WCAG 2.1 AA) — only if the audit kit is installed
+#      on this machine (~/a11y-audit/check-local.sh). A clone on a fresh machine
+#      warns and continues instead of blocking for a missing local tool.
+#   2. Trust-number QA (scripts/qa-numbers.sh) — always. Catches bogus counters
+#      like "20+ Years" / "289+ Clients" and missing "34+ / 500+ / 36 reviews".
+#
+# Enable once per clone:  git config core.hooksPath .githooks
+# Skip in an emergency:   git push --no-verify
+set -uo pipefail
+
+REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+A11Y_CHECK="${A11Y_CHECK:-$HOME/a11y-audit/check-local.sh}"
+FAIL=0
+
+echo "── pre-push gate: $REPO_ROOT"
+
+# 1) Accessibility
+if [ -x "$A11Y_CHECK" ]; then
+  echo "🚨 ADA/WCAG compliance check (build + axe audit)…"
+  if ! "$A11Y_CHECK" "$REPO_ROOT"; then
+    echo "❌ PUSH BLOCKED: accessibility violations found."
+    FAIL=1
+  fi
+else
+  echo "⚠️  a11y gate not installed on this machine ($A11Y_CHECK) — skipping."
+  echo "    Install it, or set A11Y_CHECK=/path/to/check-local.sh"
+fi
+
+# 2) Trust numbers
+if [ "$FAIL" -eq 0 ]; then
+  echo "🧮 Trust-number QA…"
+  if ! LOCAL=1 bash "$REPO_ROOT/scripts/qa-numbers.sh"; then
+    echo "❌ PUSH BLOCKED: trust-number QA failed."
+    FAIL=1
+  fi
+fi
+
+if [ "$FAIL" -ne 0 ]; then
+  echo ""
+  echo "Fix the failures above, or override once with: git push --no-verify"
+  exit 1
+fi
+
+echo "✅ pre-push gates passed"
+exit 0

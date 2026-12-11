@@ -1,5 +1,5 @@
 // Currently contains 61 posts
-import { YEARS_EXPERIENCE_TEXT, GOOGLE_RATING, GOOGLE_REVIEWS_TEXT } from "@/lib/business";
+import { YEARS_EXPERIENCE_TEXT, GOOGLE_RATING, GOOGLE_REVIEWS_TEXT } from "./business";
 
 export interface BlogPost {
   slug: string;

@@ -55,6 +55,9 @@ export default function Contact() {
           <p className="text-lg text-white/80 max-w-2xl mx-auto">
             Ready to secure your property? Get a free quote or schedule a consultation with our licensed team.
           </p>
+          <p className="mt-4 text-sm font-semibold text-white/90">
+            {GOOGLE_RATING}★ · {GOOGLE_REVIEWS_TEXT}
+          </p>
         </div>
       </section>
 

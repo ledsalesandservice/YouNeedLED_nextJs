@@ -110,7 +110,11 @@ const app = express();
 const staticPath = path.resolve(process.cwd(), "dist", "public");
 app.use(express.static(staticPath, { index: false }));
 
-const indexPath = path.join(staticPath, "index.html");
+// index.html is the pre-rendered homepage after the build swap; shell.html is the
+// original Vite shell used as the base document for dynamic routes (blog posts,
+// 404s) so they don't inherit homepage body copy.
+const shellPath = path.join(staticPath, "shell.html");
+const indexPath = existsSync(shellPath) ? shellPath : path.join(staticPath, "index.html");
 let indexHtml = "";
 try {
   indexHtml = readFileSync(indexPath, "utf-8");

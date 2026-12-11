@@ -62,6 +62,9 @@ export default function About() {
           <p className="text-lg text-white/80 max-w-2xl mx-auto leading-relaxed">
             Founded in 2010, we've grown from a small LED lighting company to a full-service security and technology provider serving the entire tri-state area.
           </p>
+          <p className="mt-4 text-sm font-semibold text-white/90">
+            {GOOGLE_RATING}★ · {GOOGLE_REVIEWS_TEXT}
+          </p>
         </div>
       </section>
 

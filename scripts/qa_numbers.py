@@ -92,8 +92,37 @@ def main() -> int:
     if "LICENSE_YEAR = 1992" in biz and "new Date().getFullYear() - LICENSE_YEAR" in biz:
         print("-- business.ts: years computed from 1992")
     else:
-        failures.append("business.ts: license year no longer computed from 1992")
+        failures.append("business.ts: license year no longer computed from LICENSE_YEAR 1992")
         print("-- business.ts: FAIL years no longer computed from 1992")
+
+    # Every snapshot must point at a bundle that exists. A stale hash = 404 = no
+    # JavaScript = React never hydrates: dead nav buttons and frozen animations.
+    assets_dir = ROOT / "dist/public/assets"
+    if assets_dir.is_dir():
+        present = {p.name for p in assets_dir.iterdir()}
+        missing = []
+        targets = [
+            "dist/public/index.html",
+            "dist/public/shell.html",
+            "dist/public/prerender/home.html",
+            "dist/public/about/index.html",
+            "dist/public/contact/index.html",
+        ]
+        for rel in targets:
+            f = ROOT / rel
+            if not f.exists():
+                continue
+            refs = set(re.findall(r"/assets/([A-Za-z0-9_.-]+\.(?:js|css))", f.read_text(errors="replace")))
+            for r in refs:
+                if r not in present:
+                    missing.append(f"{rel} -> /assets/{r}")
+        if missing:
+            failures.append(f"{len(missing)} snapshot asset reference(s) missing from dist/public/assets")
+            print(f"-- assets: FAIL {len(missing)} stale reference(s) (snapshot bundle does not exist -> no JS, no hydration)")
+            for m in missing[:5]:
+                print(f"     {m}")
+        else:
+            print("-- assets: ok every served snapshot asset reference exists in dist")
 
     print()
     if failures:

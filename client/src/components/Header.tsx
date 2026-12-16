@@ -3,7 +3,7 @@
  * "Shield & Signal" design: Clean top bar with license info, main nav with dropdowns
  * Blue brand bar + white nav bar pattern matching original site
  */
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { SITE, NAV_ITEMS } from "@/lib/siteData";
 import { Phone, Menu, X, ChevronDown } from "lucide-react";
@@ -13,6 +13,37 @@ export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState<string | null>(null);
   const [location] = useLocation();
+  const navRef = useRef<HTMLDivElement | null>(null);
+
+  // Hover only where a real pointer exists. On touch screens mouseenter fires
+  // together with the tap and would open-then-immediately-close the menu.
+  const canHover =
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(hover: hover)").matches;
+
+  // Close on route change, outside click, or Escape — the menu previously only
+  // closed on mouseleave, so a tap left it stuck open with no way to dismiss.
+  useEffect(() => {
+    setDropdownOpen(null);
+    setMobileOpen(false);
+  }, [location]);
+
+  useEffect(() => {
+    if (!dropdownOpen) return;
+    const onPointerDown = (e: PointerEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) setDropdownOpen(null);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setDropdownOpen(null);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [dropdownOpen]);
 
   return (
     <header className="sticky top-0 z-50 w-full">
@@ -56,18 +87,30 @@ export default function Header() {
           </Link>
 
           {/* Desktop nav */}
-          <div className="hidden lg:flex items-center gap-1">
+          <div ref={navRef} className="hidden lg:flex items-center gap-1">
             {NAV_ITEMS.map((item) =>
               item.children ? (
                 <div
                   key={item.label}
                   className="relative"
-                  onMouseEnter={() => setDropdownOpen(item.label)}
-                  onMouseLeave={() => setDropdownOpen(null)}
+                  onMouseEnter={canHover ? () => setDropdownOpen(item.label) : undefined}
+                  onMouseLeave={canHover ? () => setDropdownOpen(null) : undefined}
                 >
-                  <button className="flex items-center gap-1 px-3 py-2 text-sm font-medium text-slate-700 hover:text-[#0e319a] transition-colors rounded-md hover:bg-slate-50">
+                  <button
+                    type="button"
+                    aria-haspopup="true"
+                    aria-expanded={dropdownOpen === item.label}
+                    onClick={() =>
+                      setDropdownOpen(dropdownOpen === item.label ? null : item.label)
+                    }
+                    className="flex items-center gap-1 px-3 py-2 text-sm font-medium text-slate-700 hover:text-[#0e319a] transition-colors rounded-md hover:bg-slate-50"
+                  >
                     {item.label}
-                    <ChevronDown className="w-3.5 h-3.5" />
+                    <ChevronDown
+                      className={`w-3.5 h-3.5 transition-transform ${
+                        dropdownOpen === item.label ? "rotate-180" : ""
+                      }`}
+                    />
                   </button>
                   {dropdownOpen === item.label && (
                     <div className="absolute top-full left-0 w-56 bg-white rounded-lg shadow-lg border border-slate-200 py-2 z-50">
@@ -75,6 +118,7 @@ export default function Header() {
                         <Link
                           key={child.href}
                           href={child.href}
+                          onClick={() => setDropdownOpen(null)}
                           className={`block px-4 py-2.5 text-sm hover:bg-slate-50 transition-colors ${
                             location === child.href ? "text-[#0e319a] font-semibold bg-blue-50/50" : "text-slate-700"
                           }`}

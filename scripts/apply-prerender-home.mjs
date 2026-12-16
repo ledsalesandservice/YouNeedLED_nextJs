@@ -1,14 +1,20 @@
 // Runs at the end of `npm run build`, AFTER generate-static-meta.ts.
 //
-// Two jobs:
+// Three jobs:
 //  1. Restore the pre-rendered route snapshots into dist/public. The meta
 //     generator writes its own per-route HTML and runs after Vite copies
 //     client/public -> dist, so without this step the snapshots get replaced by
 //     meta-only shells (this silently reverted /about and /contact once).
-//  2. Make dist/public/index.html the pre-rendered homepage, because Vercel
+//  2. Relink every snapshot to the asset filenames of THIS build. The snapshots
+//     were captured during an earlier build, so their <script src="/assets/
+//     index-<oldhash>.js"> points at a file that no longer exists -> 404 -> no
+//     JavaScript -> React never hydrates (dead menus, no client routing) and any
+//     markup that shipped at opacity:0 stays invisible. That was the blank-page
+//     + dead-Services-button incident on 2026-12-15.
+//  3. Make dist/public/index.html the pre-rendered homepage, because Vercel
 //     serves that file for "/" before routing ever reaches the function. The
 //     original shell is preserved as shell.html for dynamic routes.
-import { copyFileSync, existsSync, readdirSync, statSync } from "node:fs";
+import { copyFileSync, existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 
 const srcPublic = join("client", "public");
@@ -39,6 +45,67 @@ function walk(dir) {
 if (existsSync(srcPublic)) walk(srcPublic);
 console.log(`[prerender] restored ${restored.length} snapshot file(s) into dist/public`);
 
+// ── 2. Relink snapshot asset references to this build's real files ------------
+const assetsDir = join(distPublic, "assets");
+const assets = existsSync(assetsDir) ? readdirSync(assetsDir) : [];
+if (assets.length === 0) {
+  console.log("[prerender] WARNING: dist/public/assets is empty - cannot relink");
+}
+
+// index-DNCz2rm_.js  ->  base "index", ext ".js"
+function baseKey(file) {
+  const m = file.match(/^(.*?)-[A-Za-z0-9_-]{6,}\.(js|css|woff2?|png|jpe?g|webp|svg)$/);
+  return m ? { base: m[1], ext: m[2] } : null;
+}
+
+const byBaseExt = new Map();
+for (const f of assets) {
+  const k = baseKey(f);
+  if (k) byBaseExt.set(`${k.base}.${k.ext}`, f);
+}
+
+const htmlFiles = [];
+function collectHtml(dir) {
+  for (const entry of readdirSync(dir)) {
+    const full = join(dir, entry);
+    if (entry === "assets" || entry === "images" || entry === "fonts") continue;
+    const st = statSync(full);
+    if (st.isDirectory()) collectHtml(full);
+    else if (entry.endsWith(".html")) htmlFiles.push(full);
+  }
+}
+collectHtml(distPublic);
+
+let rewrites = 0;
+const unresolved = new Set();
+
+for (const file of htmlFiles) {
+  let html = readFileSync(file, "utf8");
+  const next = html.replace(/\/assets\/([A-Za-z0-9_.-]+\.(?:js|css))/g, (match, name) => {
+    if (assets.includes(name)) return match; // already current
+    const k = baseKey(name);
+    if (k) {
+      const current = byBaseExt.get(`${k.base}.${k.ext}`);
+      if (current && current !== name) {
+        rewrites++;
+        return `/assets/${current}`;
+      }
+    }
+    unresolved.add(name);
+    return match;
+  });
+  if (next !== html) writeFileSync(file, next);
+}
+
+console.log(`[prerender] relinked ${rewrites} stale asset reference(s) across ${htmlFiles.length} HTML file(s)`);
+if (unresolved.size) {
+  console.log(`[prerender] ERROR: ${unresolved.size} asset reference(s) do not exist in this build:`);
+  for (const u of [...unresolved].slice(0, 10)) console.log(`   /assets/${u}`);
+  console.log("[prerender] failing the build: a snapshot pointing at a missing bundle means no JS at all.");
+  process.exit(1);
+}
+
+// ── 3. Serve the pre-rendered homepage at / ---------------------------------
 const shell = join(distPublic, "index.html");
 const shellBackup = join(distPublic, "shell.html");
 const prerenderedHome = join(distPublic, "prerender", "home.html");

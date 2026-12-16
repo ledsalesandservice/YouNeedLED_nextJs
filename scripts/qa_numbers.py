@@ -30,7 +30,16 @@ REQUIRED = {
     "/about": ["Years Experience", "500+", "verified Google reviews"],
     "/contact": ["verified Google reviews"],
 }
-FORBIDDEN = [r">\s*0(?:\.0)?<", r">\s*0\+<", r"\b20\+", r"\b289\+"]
+FORBIDDEN = [
+    r">\s*0(?:\.0)?<",
+    r">\s*0\+<",
+    r"\b20\+",
+    r"\b289\+",
+    # A route wrapper baked at opacity 0 renders the whole page invisible (blank
+    # white below the header). Snapshots are taken with reduced motion, so any
+    # inline opacity:0 in a committed snapshot is a bug, not an animation.
+    r'style="opacity:\s*0(?:\.0)?[;"]',
+]
 
 
 def fetch(url: str) -> str:
@@ -69,7 +78,7 @@ def main() -> int:
                 failures.append(f"{path}: forbidden pattern {pat} -> {m.group(0)!r}")
                 print(f"   FAIL forbidden {pat} -> {m.group(0)!r}")
         if not any("forbidden" in f for f in failures if f.startswith(path)):
-            print("   ok  no 0 / 20+ / 289+ counters")
+            print("   ok  no zero/bogus counters, no opacity-0 route wrapper")
 
         for want in wants:
             if want in html:

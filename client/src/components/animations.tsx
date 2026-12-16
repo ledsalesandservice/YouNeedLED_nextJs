@@ -34,7 +34,7 @@ export function FadeIn({
   const still = prefersReducedMotion();
   return (
     <motion.div
-      initial={still ? false : { opacity: 0, ...offsets[direction] }}
+      initial={false}
       whileInView={still ? undefined : { opacity: 1, x: 0, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.55, delay, ease: [0.25, 0.46, 0.45, 0.94] }}
@@ -81,7 +81,7 @@ export function StaggerItem({
   return (
     <motion.div
       variants={{
-        hidden: prefersReducedMotion() ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 },
+        hidden: { opacity: 1, y: 0 },
         show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] } },
       }}
       className={className}
@@ -123,22 +123,14 @@ export function CountUp({
   return <span ref={ref} className={className}>{`${prefix}${value}${suffix}`}</span>;
 }
 
-/* ── Page transition wrapper ── */
+/* ── Page transition wrapper ──
+ * Deliberately a plain container. It used to be a motion.div inside
+ * AnimatePresence with initial={{ opacity: 0 }}; when that enter animation failed
+ * to run (framer-motion 12 + React 19 hydration, live site 2026-12-15), EVERY route
+ * stayed at opacity 0 and the site rendered blank white below the header until a
+ * re-render unstuck it. Content visibility must not depend on an animation. */
 export function PageTransition({ children }: { children: React.ReactNode }) {
-  const [location] = useLocation();
-  return (
-    <AnimatePresence mode="wait">
-      <motion.div
-        key={location}
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -10 }}
-        transition={{ duration: 0.25, ease: "easeInOut" }}
-      >
-        {children}
-      </motion.div>
-    </AnimatePresence>
-  );
+  return <div>{children}</div>;
 }
 
 /* ── Hero entrance sequence ── */
@@ -153,7 +145,7 @@ export function HeroAnimate({
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 28 }}
+      initial={false}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.65, delay, ease: [0.25, 0.46, 0.45, 0.94] }}
       className={className}

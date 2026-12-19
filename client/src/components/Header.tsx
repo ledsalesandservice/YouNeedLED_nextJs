@@ -20,6 +20,9 @@ export default function Header() {
   // That keeps navigation working even if the script bundle fails or is still
   // loading on a slow phone connection.
   const mobileRef = useRef<HTMLDetailsElement | null>(null);
+  // When the desktop menu was last opened by hover, so a click that follows a
+  // hover doesn't immediately close what the pointer just revealed.
+  const hoverOpenedAt = useRef(0);
 
   const closeMobile = () => {
     const menu = mobileRef.current;
@@ -124,16 +127,27 @@ export default function Header() {
                 <div
                   key={item.label}
                   className="relative"
-                  onMouseEnter={canHover ? () => setDropdownOpen(item.label) : undefined}
+                  onMouseEnter={
+                    canHover
+                      ? () => {
+                          hoverOpenedAt.current = Date.now();
+                          setDropdownOpen(item.label);
+                        }
+                      : undefined
+                  }
                   onMouseLeave={canHover ? () => setDropdownOpen(null) : undefined}
                 >
                   <button
                     type="button"
                     aria-haspopup="true"
                     aria-expanded={dropdownOpen === item.label}
-                    onClick={() =>
-                      setDropdownOpen(dropdownOpen === item.label ? null : item.label)
-                    }
+                    onClick={() => {
+                      // Hover already opened it a moment ago: keep it open rather
+                      // than closing what the pointer just revealed.
+                      const justHovered = Date.now() - hoverOpenedAt.current < 800;
+                      if (justHovered && dropdownOpen === item.label) return;
+                      setDropdownOpen(dropdownOpen === item.label ? null : item.label);
+                    }}
                     className="flex items-center gap-1 px-3 py-2 text-sm font-medium text-slate-700 hover:text-[#0e319a] transition-colors rounded-md hover:bg-slate-50"
                   >
                     {item.label}

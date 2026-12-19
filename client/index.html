@@ -3,6 +3,22 @@
 <html lang="en">
 
   <head>
+    <!-- Stale-page guard: if this page's script bundle fails to load (an old
+         cached copy after a deploy), reload once to get the current page
+         instead of leaving a page with dead buttons. At most once a minute. -->
+    <script>
+      window.addEventListener('error', function (e) {
+        var t = e.target;
+        if (!t || t.tagName !== 'SCRIPT' || !/\/assets\//.test(t.src || '')) return;
+        try {
+          var k = 'ynled-asset-reload', last = Number(sessionStorage.getItem(k) || 0);
+          if (Date.now() - last < 60000) return;
+          sessionStorage.setItem(k, String(Date.now()));
+        } catch (_) { return; }
+        location.reload();
+      }, true);
+    </script>
+
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-NCL85SR8HE"></script>
     <script>

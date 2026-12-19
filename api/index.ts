@@ -125,6 +125,14 @@ for (const candidate of [shellPath, indexPath]) {
   } catch {}
 }
 
+// A missing hashed bundle (old cached page after a deploy) must 404 as plain
+// text, never as an HTML page: the browser then reports a clean load error and
+// the reload guard in index.html fetches the current page.
+app.get("/assets/*", (_req: Request, res: Response) => {
+  res.setHeader("Cache-Control", "no-store");
+  res.status(404).type("text/plain").send("Not found");
+});
+
 app.get("*", (req: Request, res: Response) => {
   // Enforce canonical host and path consolidation (must run first)
   if (enforceCanonical(req, res)) return;

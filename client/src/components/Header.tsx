@@ -10,10 +10,23 @@ import { Phone, Menu, X, ChevronDown } from "lucide-react";
 import { YEARS_EXPERIENCE_LABEL } from "@/lib/business";
 
 export default function Header() {
-  const [mobileOpen, setMobileOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState<string | null>(null);
   const [location] = useLocation();
+  // Desktop dropdown area only. The mobile menu does not use dropdownOpen.
   const navRef = useRef<HTMLDivElement | null>(null);
+  // Whole <nav>, used to close the mobile menu on a tap outside it.
+  const barRef = useRef<HTMLElement | null>(null);
+  // Mobile menu is a native <details>, so it opens and closes with no JavaScript.
+  // That keeps navigation working even if the script bundle fails or is still
+  // loading on a slow phone connection.
+  const mobileRef = useRef<HTMLDetailsElement | null>(null);
+
+  const closeMobile = () => {
+    const menu = mobileRef.current;
+    if (!menu) return;
+    menu.querySelectorAll("details[open]").forEach((d) => d.removeAttribute("open"));
+    menu.open = false;
+  };
 
   // Hover only where a real pointer exists. On touch screens mouseenter fires
   // together with the tap and would open-then-immediately-close the menu.
@@ -22,13 +35,13 @@ export default function Header() {
     typeof window.matchMedia === "function" &&
     window.matchMedia("(hover: hover)").matches;
 
-  // Close on route change, outside click, or Escape — the menu previously only
-  // closed on mouseleave, so a tap left it stuck open with no way to dismiss.
+  // Close everything on route change.
   useEffect(() => {
     setDropdownOpen(null);
-    setMobileOpen(false);
+    closeMobile();
   }, [location]);
 
+  // Desktop dropdown: close on outside click or Escape.
   useEffect(() => {
     if (!dropdownOpen) return;
     const onPointerDown = (e: PointerEvent) => {
@@ -44,6 +57,24 @@ export default function Header() {
       document.removeEventListener("keydown", onKey);
     };
   }, [dropdownOpen]);
+
+  // Mobile menu: close on a tap outside the nav bar, or Escape.
+  useEffect(() => {
+    const onPointerDown = (e: PointerEvent) => {
+      if (mobileRef.current?.open && barRef.current && !barRef.current.contains(e.target as Node)) {
+        closeMobile();
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeMobile();
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, []);
 
   return (
     <header className="sticky top-0 z-50 w-full">
@@ -64,7 +95,7 @@ export default function Header() {
       </div>
 
       {/* Main navigation */}
-      <nav className="bg-white border-b border-slate-200 shadow-sm overflow-visible">
+      <nav ref={barRef} className="relative bg-white border-b border-slate-200 shadow-sm overflow-visible">
         <div className="container flex items-center justify-between py-2">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3 shrink-0">
@@ -160,65 +191,60 @@ export default function Header() {
             >
               Request Quote
             </Link>
-            <button
-              onClick={() => setMobileOpen(!mobileOpen)}
-              className="lg:hidden p-2 text-slate-700 hover:bg-slate-100 rounded-md"
-              aria-label="Toggle menu"
-            >
-              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
+
+            {/* Mobile menu — native <details>, works with or without JavaScript */}
+            <details ref={mobileRef} className="group/menu lg:hidden">
+              <summary
+                className="list-none [&::-webkit-details-marker]:hidden cursor-pointer p-2 text-slate-700 hover:bg-slate-100 rounded-md"
+                aria-label="Toggle menu"
+              >
+                <Menu className="w-5 h-5 group-open/menu:hidden" />
+                <X className="w-5 h-5 hidden group-open/menu:block" />
+              </summary>
+              <div className="absolute left-0 right-0 top-full border-t border-slate-200 bg-white shadow-lg max-h-[calc(100vh-7rem)] overflow-y-auto">
+                <div className="container py-4 space-y-1">
+                  {NAV_ITEMS.map((item) =>
+                    item.children ? (
+                      <details key={item.label} className="group/sub">
+                        <summary className="list-none [&::-webkit-details-marker]:hidden cursor-pointer w-full flex items-center justify-between px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 rounded-md">
+                          {item.label}
+                          <ChevronDown className="w-4 h-4 transition-transform group-open/sub:rotate-180" />
+                        </summary>
+                        <div className="ml-4 space-y-1 mt-1">
+                          {item.children.map((child) => (
+                            <Link
+                              key={child.href}
+                              href={child.href}
+                              className="block px-3 py-2 text-sm text-slate-600 hover:text-[#0e319a] hover:bg-slate-50 rounded-md"
+                              onClick={closeMobile}
+                            >
+                              {child.label}
+                            </Link>
+                          ))}
+                        </div>
+                      </details>
+                    ) : (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        className="block px-3 py-2.5 text-sm font-medium text-slate-700 hover:text-[#0e319a] hover:bg-slate-50 rounded-md"
+                        onClick={closeMobile}
+                      >
+                        {item.label}
+                      </Link>
+                    )
+                  )}
+                  <div className="pt-3 border-t border-slate-200 mt-3">
+                    <a href={SITE.phoneTel} className="flex items-center gap-2 px-3 py-2.5 text-[#0e319a] font-semibold text-sm">
+                      <Phone className="w-4 h-4" />
+                      {SITE.phone}
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </details>
           </div>
         </div>
-
-        {/* Mobile menu */}
-        {mobileOpen && (
-          <div className="lg:hidden border-t border-slate-200 bg-white">
-            <div className="container py-4 space-y-1">
-              {NAV_ITEMS.map((item) =>
-                item.children ? (
-                  <div key={item.label}>
-                    <button
-                      onClick={() => setDropdownOpen(dropdownOpen === item.label ? null : item.label)}
-                      className="w-full flex items-center justify-between px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 rounded-md"
-                    >
-                      {item.label}
-                      <ChevronDown className={`w-4 h-4 transition-transform ${dropdownOpen === item.label ? "rotate-180" : ""}`} />
-                    </button>
-                    {dropdownOpen === item.label && (
-                      <div className="ml-4 space-y-1 mt-1">
-                        {item.children.map((child) => (
-                          <Link
-                            key={child.href}
-                            href={child.href}
-                            className="block px-3 py-2 text-sm text-slate-600 hover:text-[#0e319a] hover:bg-slate-50 rounded-md"
-                            onClick={() => setMobileOpen(false)}
-                          >
-                            {child.label}
-                          </Link>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                ) : (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className="block px-3 py-2.5 text-sm font-medium text-slate-700 hover:text-[#0e319a] hover:bg-slate-50 rounded-md"
-                    onClick={() => setMobileOpen(false)}
-                  >
-                    {item.label}
-                  </Link>
-                )
-              )}
-              <div className="pt-3 border-t border-slate-200 mt-3">
-                <a href={SITE.phoneTel} className="flex items-center gap-2 px-3 py-2.5 text-[#0e319a] font-semibold text-sm">
-                  <Phone className="w-4 h-4" />
-                  {SITE.phone}
-                </a>
-              </div>
-            </div>
-          </div>
-        )}
       </nav>
     </header>
   );

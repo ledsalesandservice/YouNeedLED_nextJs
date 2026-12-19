@@ -45,6 +45,35 @@ function walk(dir) {
 if (existsSync(srcPublic)) walk(srcPublic);
 console.log(`[prerender] restored ${restored.length} snapshot file(s) into dist/public`);
 
+// ── 1b. Make sure every served HTML carries the stale-bundle reload guard ------
+// The guard lives in client/index.html, but the committed route snapshots are
+// captured HTML from an older build, so they never inherit it on their own.
+// Injecting here (idempotently) means every page served to a browser has it,
+// whatever generated that page.
+const RELOAD_GUARD = `<script>window.addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='SCRIPT'||!/\\/assets\\//.test(t.src||''))return;try{var k='ynled-asset-reload',last=Number(sessionStorage.getItem(k)||0);if(Date.now()-last<60000)return;sessionStorage.setItem(k,String(Date.now()));}catch(_){return;}location.reload();},true);</script>`;
+
+function injectGuard(file) {
+  let html = readFileSync(file, "utf8");
+  if (html.includes("ynled-asset-reload")) return false;
+  if (!html.includes("<head>")) return false;
+  html = html.replace("<head>", `<head>\n    ${RELOAD_GUARD}`);
+  writeFileSync(file, html);
+  return true;
+}
+
+let guarded = 0;
+function guardWalk(dir) {
+  for (const entry of readdirSync(dir)) {
+    const full = join(dir, entry);
+    if (["assets", "images", "fonts"].includes(entry)) continue;
+    const st = statSync(full);
+    if (st.isDirectory()) guardWalk(full);
+    else if (entry.endsWith(".html") && injectGuard(full)) guarded++;
+  }
+}
+guardWalk(distPublic);
+console.log(`[prerender] stale-bundle guard injected into ${guarded} HTML file(s)`);
+
 // ── 2. Relink snapshot asset references to this build's real files ------------
 const assetsDir = join(distPublic, "assets");
 const assets = existsSync(assetsDir) ? readdirSync(assetsDir) : [];

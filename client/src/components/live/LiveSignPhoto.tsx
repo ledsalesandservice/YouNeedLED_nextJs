@@ -3,7 +3,7 @@
  * The ads come from the Sign-Link feed (signs.youneedled.com/api/website/signs). The overlay is drawn
  * at 240x120 and warped onto the photo's screen corners with a CSS perspective transform.
  */
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 export interface LiveItem { url: string; kind: "image" | "video"; ms: number }
 
@@ -23,6 +23,10 @@ function warp(q: [number, number][]): string {
   const n = t.map((x) => x / t[8]);
   return `matrix3d(${n[0]},${n[3]},0,${n[6]},${n[1]},${n[4]},0,${n[7]},0,0,1,0,${n[2]},${n[5]},0,${n[8]})`;
 }
+
+// Inline so it beats the site-wide "img, video { height: auto }" rule in index.html, which would
+// otherwise shrink a wide ad (like a 256x64 or 2640x120 sign) to a strip at the top of the screen.
+const FILL: CSSProperties = { display: "block", width: "100%", height: "100%", maxWidth: "none", objectFit: "fill" };
 
 export default function LiveSignPhoto({ photo, photoW, quad, items, alt }: {
   photo: string; photoW: number; quad: [number, number][]; items: LiveItem[]; alt: string;
@@ -83,10 +87,10 @@ export default function LiveSignPhoto({ photo, photoW, quad, items, alt }: {
               loop={items.length < 2}
               preload="metadata"
               onEnded={() => setI((n) => n + 1)}
-              className="w-full h-full object-fill"
+              style={FILL}
             />
           ) : (
-            <img key={item.url + i} src={item.url} alt="" className="w-full h-full object-fill" />
+            <img key={item.url + i} src={item.url} alt="" style={FILL} />
           )}
         </div>
       )}

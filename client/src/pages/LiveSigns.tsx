@@ -6,28 +6,15 @@
  * ("Show on website" on each screen). The feed is public and read-only: ad files, the sign photo
  * and its screen corners. It refreshes here every 5 minutes.
  */
-import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import SEOHead from "@/components/SEOHead";
 import { SITE } from "@/lib/siteData";
 import { Phone, CloudSun, Rss, Globe, Clock, Plug, Lock, CheckCircle2, MessageSquare } from "lucide-react";
-import LiveSignPhoto, { type LiveItem } from "@/components/live/LiveSignPhoto";
+import LiveSignsGrid from "@/components/live/LiveSignsGrid";
 
-const FEED_URL = "https://signs.youneedled.com/api/website/signs";
-const REFRESH_MS = 5 * 60_000;
 // Single source of truth for the license line — siteData already carries the state licence
 // number used in the footer and elsewhere. Never hardcode it on one page.
 const LICENSE = SITE.license;
-
-interface LiveSign {
-  name: string;
-  place: string;
-  note: string | null;
-  photo: string;
-  photoW: number;
-  quad: [number, number][];
-  items: LiveItem[];
-}
 
 const SOURCES = [
   { icon: CloudSun, title: "Weather", text: "Switch ads by the forecast, like the car wash, or show live conditions and a 3-day forecast on TV screens." },
@@ -59,21 +46,6 @@ const CHAT: [("me" | "ai"), string][] = [
 ];
 
 export default function LiveSigns() {
-  const [signs, setSigns] = useState<LiveSign[] | null>(null);
-  const [failed, setFailed] = useState(false);
-
-  useEffect(() => {
-    let live = true;
-    const load = () =>
-      fetch(FEED_URL)
-        .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-        .then((d: { signs?: LiveSign[] }) => { if (live) { setSigns(d.signs ?? []); setFailed(false); } })
-        .catch(() => { if (live) setFailed(true); });
-    load();
-    const t = setInterval(load, REFRESH_MS);
-    return () => { live = false; clearInterval(t); };
-  }, []);
-
   return (
     <>
       <SEOHead
@@ -97,35 +69,7 @@ export default function LiveSigns() {
       {/* Live signs */}
       <section className="py-14 lg:py-16 bg-slate-50">
         <div className="container">
-          {signs === null && !failed && (
-            <div className="grid gap-8 md:grid-cols-2" aria-label="Loading signs">
-              {[0, 1].map((n) => <div key={n} className="aspect-[4/3] rounded-xl bg-slate-200 animate-pulse" />)}
-            </div>
-          )}
-          {failed && signs === null && (
-            <p className="text-slate-600">The live signs couldn&apos;t load just now. Please try again in a few minutes.</p>
-          )}
-          {signs && signs.length === 0 && (
-            <p className="text-slate-600">Our customers&apos; signs will show here once they&apos;re playing. Check back soon.</p>
-          )}
-          {signs && signs.length > 0 && (
-            <div className="grid gap-8 md:grid-cols-2">
-              {signs.map((s, n) => (
-                <figure key={n} className="bg-white rounded-2xl p-3 shadow-sm border border-slate-200">
-                  <LiveSignPhoto photo={s.photo} photoW={s.photoW} quad={s.quad} items={s.items} alt={`${s.name} sign`} />
-                  <figcaption className="px-2 pt-3 pb-1">
-                    <b className="block text-slate-900 text-lg">{s.name}</b>
-                    {s.place && <span className="block text-slate-500 text-sm">{s.place}</span>}
-                    <span className="inline-flex items-center gap-1.5 text-emerald-700 text-sm font-medium mt-1">
-                      <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                      Playing now: {s.items.length} {s.items.length === 1 ? "ad" : "ads"} in the loop
-                    </span>
-                    {s.note && <span className="block text-slate-600 text-sm mt-1">{s.note}</span>}
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          )}
+          <LiveSignsGrid />
           <p className="text-slate-500 text-sm mt-6">The ads are laid onto photos of each sign, so you can see what&apos;s playing without driving by.</p>
         </div>
       </section>

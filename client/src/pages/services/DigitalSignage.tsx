@@ -243,6 +243,27 @@ export default function DigitalSignage() {
               "The platform is SOC-2 Type II certified and hosted on Amazon S3 — no servers to maintain, no expensive hardware to purchase, and enterprise-grade data security.",
           },
         ]}
+        /* Live customer signs (Sign-Link) — sits directly under the hero, above the features grid */
+        leadBlock={
+          <section className="bg-[#0a1040] py-12 lg:py-16">
+            <div className="container">
+              <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
+                <div>
+                  <p className="text-[#f97316] text-xs sm:text-sm font-semibold uppercase tracking-widest mb-2">Live right now</p>
+                  <h2 className="font-heading text-2xl sm:text-3xl font-bold text-white">What our customers&apos; signs are playing this minute</h2>
+                  <p className="text-white/70 mt-2 max-w-2xl text-sm sm:text-base">
+                    Real LED signs we installed and keep running. Each photo shows that sign&apos;s current loop, straight from
+                    our Sign-Link platform, and it updates by itself as the ads change.
+                  </p>
+                </div>
+                <a href="/live-signs" className="shrink-0 inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-6 py-2.5 rounded-lg text-sm">
+                  See all live signs →
+                </a>
+              </div>
+              <LiveSignsGrid hideWhenEmpty />
+            </div>
+          </section>
+        }
         faqs={[
           {
             q: "What hardware do I need for digital signage?",
@@ -303,26 +324,6 @@ export default function DigitalSignage() {
           },
         ]}
       >
-
-        {/* ── Live customer signs (Sign-Link) — the first thing on the page ───── */}
-        <section className="bg-[#0a1040] py-12 lg:py-16">
-          <div className="container">
-            <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
-              <div>
-                <p className="text-[#f97316] text-xs sm:text-sm font-semibold uppercase tracking-widest mb-2">Live right now</p>
-                <h2 className="font-heading text-2xl sm:text-3xl font-bold text-white">What our customers&apos; signs are playing this minute</h2>
-                <p className="text-white/70 mt-2 max-w-2xl text-sm sm:text-base">
-                  Real LED signs we installed and keep running. Each photo shows that sign&apos;s current loop, straight from
-                  our Sign-Link platform, and it updates by itself as the ads change.
-                </p>
-              </div>
-              <a href="/live-signs" className="shrink-0 inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-6 py-2.5 rounded-lg text-sm">
-                See all live signs →
-              </a>
-            </div>
-            <LiveSignsGrid hideWhenEmpty />
-          </div>
-        </section>
 
         {/* ── Free Trial Banner ─────────────────────────────────────────────── */}
         <section className="bg-[#0e319a] py-10">

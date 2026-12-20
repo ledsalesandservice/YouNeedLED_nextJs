@@ -36,6 +36,9 @@ interface Props {
   primaryCta: { label: string; href: string };
   secondaryCta?: { label: string; href: string };
   features: Feature[];
+  /** Optional block that renders immediately after the hero, before the features grid —
+   *  for content that should be the first thing a visitor sees (e.g. the live signs). */
+  leadBlock?: React.ReactNode;
   children: React.ReactNode;
   faqs?: FAQ[];
   relatedServices?: RelatedService[];
@@ -52,6 +55,7 @@ export default function ServicePageLayout({
   primaryCta,
   secondaryCta,
   features,
+  leadBlock,
   children,
   faqs,
   relatedServices,
@@ -130,6 +134,9 @@ export default function ServicePageLayout({
           </div>
         </div>
       </section>
+
+      {/* Lead block — optional, sits directly under the hero */}
+      {leadBlock}
 
       {/* Features grid */}
       <section className="py-16 lg:py-20 bg-white">

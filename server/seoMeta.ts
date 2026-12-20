@@ -76,6 +76,10 @@ const STATIC_META: Record<string, PageMeta> = {
     title: `Live Security Camera Feeds South Jersey | ${SUFFIX}`,
     description: `Live security camera feeds from South Jersey locations. Commercial-grade 4K AI cameras with cloud storage by You Need L.E.D. Call ${PHONE}.`,
   },
+  "/live-signs": {
+    title: `Live Customer LED Signs | Sign-Link | ${SUFFIX}`,
+    description: `See what our customers' LED signs are playing right now. Sign-Link lets owners change their own sign ads, even by asking ChatGPT or Claude. Call ${PHONE}.`,
+  },
   "/live/9600": {
     title: `Live Security Cameras | ${SUFFIX}`,
     description: `Live 9600x camera feed from You Need L.E.D. Commercial-grade security cameras streaming in real time.`,

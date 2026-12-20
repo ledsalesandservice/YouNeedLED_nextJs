@@ -61,6 +61,7 @@ const SecurityAudit     = lazy(() => import("./pages/SecurityAudit"));
 // Live camera viewer
 const LiveView          = lazy(() => import("./pages/LiveView"));
 const LiveCameras       = lazy(() => import("./pages/LiveCameras"));
+const LiveSigns         = lazy(() => import("./pages/LiveSigns"));
 const CameraSequence    = lazy(() => import("./pages/CameraSequence"));
 
 // ─── Loading fallback ────────────────────────────────────────────────────────
@@ -135,6 +136,8 @@ function Router() {
         <Route path="/privacy-policy" component={PrivacyPolicy} />
         {/* Live camera viewer — auto-generated per stream ID */}
         <Route path="/live-cameras" component={LiveCameras} />
+        {/* Live customer LED signs, fed by Sign-Link (signs.youneedled.com) */}
+        <Route path="/live-signs" component={LiveSigns} />
         <Route path="/live/9600" component={CameraSequence} />
         <Route path="/live/:streamId" component={LiveView} />
         <Route path="/404" component={NotFound} />

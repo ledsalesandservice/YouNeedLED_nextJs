@@ -326,6 +326,16 @@ export default function DigitalSignage() {
           </div>
         </section>
 
+        {/* ── Live customer signs (Sign-Link) ─────────────────────────────── */}
+        <section className="bg-[#0a1040] py-8">
+          <div className="container flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <p className="text-white font-semibold">See what our customers&apos; LED signs are playing right now.</p>
+            <a href="/live-signs" className="shrink-0 inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-6 py-2.5 rounded-lg text-sm">
+              View live signs →
+            </a>
+          </div>
+        </section>
+
         {/* ── Use Cases Grid ────────────────────────────────────────────────── */}
         <section id="use-cases" className="py-16 lg:py-20 bg-slate-50">
           <div className="container">

@@ -32,6 +32,7 @@ export function getAllSitemapUrls(): string[] {
     // NOTE: /cameras and /phone-systems are static landing pages that canonical
     // to /services/video-surveillance and /services/voip — intentionally omitted.
     "/live-cameras",
+    "/live-signs",
     "/services/video-surveillance",
     "/services/access-control",
     "/services/fire-alarm-systems",
@@ -82,6 +83,7 @@ function buildSitemapXml(): string {
     // /cameras and /phone-systems are static landing pages that canonical to
     // /services/video-surveillance and /services/voip — intentionally omitted.
     { url: "/live-cameras", priority: "0.7", changefreq: "weekly" },
+    { url: "/live-signs", priority: "0.7", changefreq: "weekly" },
     { url: "/services/video-surveillance", priority: "0.9", changefreq: "monthly" },
     { url: "/services/access-control", priority: "0.9", changefreq: "monthly" },
     { url: "/services/fire-alarm-systems", priority: "0.9", changefreq: "monthly" },

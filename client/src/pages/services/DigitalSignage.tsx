@@ -249,11 +249,11 @@ export default function DigitalSignage() {
             <div className="container">
               <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
                 <div>
-                  <p className="text-[#f97316] text-xs sm:text-sm font-semibold uppercase tracking-widest mb-2">Live right now</p>
+                  <p className="text-[#f97316] text-xs sm:text-sm font-semibold uppercase tracking-widest mb-2">Our local work — live right now</p>
                   <h2 className="font-heading text-2xl sm:text-3xl font-bold text-white">What our customers&apos; signs are playing this minute</h2>
                   <p className="text-white/70 mt-2 max-w-2xl text-sm sm:text-base">
-                    Real LED signs we installed and keep running. Each photo shows that sign&apos;s current loop, straight from
-                    our Sign-Link platform, and it updates by itself as the ads change.
+                    Real LED signs we installed and maintain across South Jersey. Each photo shows that sign&apos;s current
+                    loop, straight from our Sign-Link platform, and it updates by itself as the ads change.
                   </p>
                 </div>
                 <a href="/live-signs" className="shrink-0 inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-6 py-2.5 rounded-lg text-sm">

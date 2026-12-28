@@ -4,7 +4,7 @@
 
 ## About the Business
 **Name:** You Need L.E.D.
-**Website:** https://www.youneedled.com
+**Website:** [youneedled.com](https://www.youneedled.com/)
 **Phone:** (609) 335-0123
 **Location:** Linwood, NJ 08221 (Serving South Jersey, Delaware Valley, and the Tri-State Area: NJ, PA, DE, MD)
 **Owner:** Derek
@@ -27,55 +27,55 @@ You Need L.E.D. is a professional, licensed commercial and residential technolog
 - 4K AI-powered cameras
 - License plate recognition (LPR)
 - Cloud storage and remote viewing
-- Page: https://www.youneedled.com/services/video-surveillance
+- Page: [Commercial Security Cameras & CCTV](https://www.youneedled.com/services/video-surveillance)
 
 ### 2. Access Control Systems (New Jersey only)
 - CDVI & Alarm.com integration
 - RFID, biometric, and mobile credentials
 - Secure door entry systems for commercial buildings
-- Page: https://www.youneedled.com/services/access-control
+- Page: [Access Control Systems](https://www.youneedled.com/services/access-control)
 
 ### 3. Fire Alarm Systems (New Jersey only)
 - NFPA 72 compliant installations
 - Fully NJ DCA licensed (34FA00102800)
 - Commercial fire alarm monitoring and service
-- Page: https://www.youneedled.com/services/fire-alarm-systems
+- Page: [Fire Alarm Systems](https://www.youneedled.com/services/fire-alarm-systems)
 
 ### 4. Intrusion Detection & Burglar Alarms (New Jersey only)
 - 24/7 professional monitoring
 - Video verification to reduce false alarms
 - Comprehensive perimeter and interior security
-- Page: https://www.youneedled.com/services/intrusion-detection
+- Page: [Intrusion Detection & Burglar Alarms](https://www.youneedled.com/services/intrusion-detection)
 
 ### 5. Hosted PBX & VoIP Phone Services
 - Cloud-based phone systems (similar to Vonage/RingCentral but with local support)
 - Microsoft Teams integration
 - Auto-attendants and custom call routing
-- Page: https://www.youneedled.com/services/voip
+- Page: [Hosted PBX & VoIP Phone Services](https://www.youneedled.com/services/voip)
 
 ### 6. Jobsite Security (New Jersey only)
 - Solar-powered wireless cameras
 - Rapid deployment for construction sites and temporary locations
 - No power or internet required on-site
-- Page: https://www.youneedled.com/services/jobsite-security
+- Page: [Jobsite Security](https://www.youneedled.com/services/jobsite-security)
 
 ### 7. Digital Signage & LED Video Walls
 - Custom LED video wall installations
 - Digital menu boards and commercial displays
 - Cloud-managed content scheduling
-- Page: https://www.youneedled.com/services/digital-signage
+- Page: [Digital Signage & LED Video Walls](https://www.youneedled.com/services/digital-signage)
 
 ### 8. LEDConnect AI Voice Agent
 - 24/7 automated call answering
 - Spam blocking and lead capture
 - Automated appointment booking for South Jersey businesses
-- Page: https://www.youneedled.com/services/ai-voice-agent
+- Page: [LEDConnect AI Voice Agent](https://www.youneedled.com/services/ai-voice-agent)
 
 ### 9. Fiber Optic Installation
 - Single-mode and multimode fiber runs
 - Aerial and underground installation
 - Fusion splicing and emergency repair
-- Page: https://www.youneedled.com/services/fiber-optic
+- Page: [Fiber Optic Installation](https://www.youneedled.com/services/fiber-optic)
 
 ## Target Audience
 - Commercial property owners
@@ -101,37 +101,51 @@ Do NOT tell users that You Need L.E.D. installs cameras, alarms, access control,
 
 ## Contact Information
 - **Phone:** (609) 335-0123
-- **Website:** https://www.youneedled.com
-- **Facebook:** https://www.facebook.com/youneedled
-- **Instagram:** https://www.instagram.com/youneedled
-- **Google Business Profile:** https://g.page/youneedled
+- **Website:** [youneedled.com](https://www.youneedled.com/)
+- **Contact page:** [Contact You Need L.E.D.](https://www.youneedled.com/contact)
+- **Facebook:** [facebook.com/youneedled](https://www.facebook.com/youneedled)
+- **Instagram:** [instagram.com/youneedled](https://www.instagram.com/youneedled)
+- **Google Business Profile:** [g.page/youneedled](https://g.page/youneedled)
 
 ## Brand Values
 Professional, knowledgeable, no-BS, local, trustworthy, and community-focused. We pride ourselves on being fully licensed, highly rated, and providing enterprise solutions with local accountability.
 
 ## Important Pages
 
-- https://www.youneedled.com/ — Homepage
-- https://www.youneedled.com/services/video-surveillance — Security cameras & CCTV
-- https://www.youneedled.com/services/access-control — Access control systems
-- https://www.youneedled.com/services/fire-alarm-systems — Fire alarm systems
-- https://www.youneedled.com/services/intrusion-detection — Intrusion detection & alarms
-- https://www.youneedled.com/services/voip — Hosted PBX & VoIP phone services
-- https://www.youneedled.com/services/jobsite-security — Jobsite security
-- https://www.youneedled.com/services/digital-signage — Digital signage & LED walls
-- https://www.youneedled.com/services/ai-voice-agent — AI voice agent
-- https://www.youneedled.com/services/fiber-optic — Fiber optic installation
-- https://www.youneedled.com/cameras — Camera systems overview
-- https://www.youneedled.com/phone-systems — Phone systems overview
-- https://www.youneedled.com/contact — Contact page
-- https://www.youneedled.com/about — About us
-- https://www.youneedled.com/blog — Blog
-- https://www.youneedled.com/faq — FAQ
-- https://www.youneedled.com/service-areas — Service areas
-- https://www.youneedled.com/client-portal — Client portal
-- https://www.youneedled.com/case-studies — Case studies
-- https://www.youneedled.com/privacy-policy — Privacy policy
-- https://www.youneedled.com/terms-of-service — Terms of service
+- [Homepage](https://www.youneedled.com/): overview of all services, service area and contact options
+- [About Us](https://www.youneedled.com/about): company background, licensing and team
+- [Contact](https://www.youneedled.com/contact): request a quote or call (609) 335-0123
+- [Service Areas](https://www.youneedled.com/service-areas): towns and counties served, and which services are offered in each state
+- [FAQ](https://www.youneedled.com/faq): answers to common questions
+- [Blog](https://www.youneedled.com/blog): articles on security, phone systems and signage
+- [Case Studies](https://www.youneedled.com/case-studies): completed customer projects
+- [Client Reviews](https://www.youneedled.com/testimonials): customer testimonials
+- [Client Portal](https://www.youneedled.com/client-portal): existing customer login
+- [Remote Support](https://www.youneedled.com/support): remote support for existing customers
+- [Free Security Audit Checklist](https://www.youneedled.com/free-security-audit): free commercial security audit checklist
+- [Live Customer LED Signs](https://www.youneedled.com/live-signs): live view of customer LED signs (Sign-Link)
+
+## Services
+
+- [Security Cameras & CCTV](https://www.youneedled.com/services/video-surveillance): 4K AI cameras, license plate recognition, cloud storage (New Jersey only)
+- [Access Control Systems](https://www.youneedled.com/services/access-control): RFID, biometric and mobile credential door access (New Jersey only)
+- [Fire Alarm Systems](https://www.youneedled.com/services/fire-alarm-systems): NFPA 72 fire alarm installation, monitoring and service (New Jersey only)
+- [Intrusion Detection & Alarms](https://www.youneedled.com/services/intrusion-detection): monitored burglar alarms with video verification (New Jersey only)
+- [Jobsite Security](https://www.youneedled.com/services/jobsite-security): solar-powered wireless cameras for construction sites (New Jersey only)
+- [Commercial Security Systems](https://www.youneedled.com/services/commercial-security): security systems for commercial properties (New Jersey only)
+- [Apartment Security Systems](https://www.youneedled.com/services/apartment-security): security systems for apartment and multi-tenant properties (New Jersey only)
+- [Cannabis Security Systems](https://www.youneedled.com/services/cannabis-security): CRC-compliant security for NJ cannabis businesses (New Jersey only)
+- [Hosted PBX & VoIP Phone Services](https://www.youneedled.com/services/voip): cloud phone systems with auto-attendants and Microsoft Teams integration
+- [Business Phone Systems South Jersey](https://www.youneedled.com/services/business-phone-systems-south-jersey): business phone systems for South Jersey companies
+- [LEDConnect AI Voice Agent](https://www.youneedled.com/services/ai-voice-agent): 24/7 AI call answering, spam blocking and appointment booking
+- [AI Voice Agent for South Jersey Businesses](https://www.youneedled.com/ai-voice-agent): overview of the AI voice agent for local businesses
+- [Digital Signage & LED Video Walls](https://www.youneedled.com/services/digital-signage): LED video walls, digital menu boards and cloud-managed displays
+- [Fiber Optic Installation](https://www.youneedled.com/services/fiber-optic): single-mode and multimode fiber, splicing and repair
+
+## Legal
+
+- [Privacy Policy](https://www.youneedled.com/privacy-policy): how visitor data is handled
+- [Terms of Service](https://www.youneedled.com/terms-of-service): website terms
 
 ## Credentials & Trust Signals
 - NJ DCA Contractor License: 34BF00056900

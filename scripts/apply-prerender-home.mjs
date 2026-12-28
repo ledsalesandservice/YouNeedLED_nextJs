@@ -16,6 +16,8 @@
 //     original shell is preserved as shell.html for dynamic routes.
 import { copyFileSync, existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
+import Beasties from "beasties";
+import { gtagSnippetFrom, normalizeHead } from "./snapshot-head.mjs";
 
 const srcPublic = join("client", "public");
 const distPublic = join("dist", "public");
@@ -73,6 +75,49 @@ function guardWalk(dir) {
 }
 guardWalk(distPublic);
 console.log(`[prerender] stale-bundle guard injected into ${guarded} HTML file(s)`);
+
+// ── 1c. Bring snapshot <head>s in line with this build's shell -------------
+// Snapshots freeze the <head> of capture day. normalizeHead() removes the dead
+// GTM container, swaps in the deferred GA4 loader, drops unused preconnects
+// and data-loc attributes (see scripts/snapshot-head.mjs). Then the entry
+// bundle tags (module script, modulepreloads, stylesheet) are replaced by
+// exactly the ones Vite wrote into this build's shell, so a renamed or
+// added/removed entry chunk can never leave a snapshot half-linked.
+const shellNow = join(distPublic, "index.html"); // still the Vite shell here
+const shellHtml = existsSync(shellNow) ? readFileSync(shellNow, "utf8") : "";
+const gtagSnippet = gtagSnippetFrom(shellHtml);
+const ENTRY_TAG = /<script type="module"[^>]*src="\/assets\/[^"]+"[^>]*><\/script>|<link rel="modulepreload"[^>]*href="\/assets\/[^"]+"[^>]*>|<link rel="stylesheet"[^>]*href="\/assets\/[^"]+\.css"[^>]*>/g;
+const shellEntryTags = shellHtml.match(ENTRY_TAG) || [];
+const entryBase = (tag) => {
+  const m = tag.match(/\/assets\/([A-Za-z0-9_.-]+?)-[A-Za-z0-9_-]{6,}\.(js|css)/);
+  return m ? `${m[1]}.${m[2]}` : null;
+};
+const shellBases = new Set(shellEntryTags.map(entryBase).filter(Boolean));
+const snapshotFiles = restored.map((rel) => join(distPublic, rel));
+const homeSnapshot = join(distPublic, "prerender", "home.html");
+if (existsSync(homeSnapshot)) snapshotFiles.push(homeSnapshot);
+let headFixed = 0;
+for (const file of snapshotFiles) {
+  const before = readFileSync(file, "utf8");
+  let html = normalizeHead(before, gtagSnippet);
+  // Only pages that already boot the app get their entry tags swapped;
+  // standalone landing pages (no module script) are left as they are.
+  const bootsApp = /<script type="module"[^>]*src="\/assets\/index-/.test(html);
+  if (bootsApp && shellEntryTags.length && html.includes("</head>")) {
+    const head = html.slice(0, html.indexOf("</head>"));
+    const rest = html.slice(html.indexOf("</head>"));
+    // Keep page-chunk modulepreloads (e.g. About-*.js) — only entry tags are swapped.
+    const cleaned = head.replace(ENTRY_TAG, (tag) =>
+      tag.startsWith("<link rel=\"modulepreload\"") && !shellBases.has(entryBase(tag)) ? tag : "",
+    );
+    html = `${cleaned}    ${shellEntryTags.join("\n    ")}\n  ${rest}`;
+  }
+  if (html !== before) {
+    writeFileSync(file, html);
+    headFixed++;
+  }
+}
+console.log(`[prerender] snapshot <head> synced with the shell in ${headFixed} file(s)`);
 
 // ── 2. Relink snapshot asset references to this build's real files ------------
 const assetsDir = join(distPublic, "assets");
@@ -133,6 +178,36 @@ if (unresolved.size) {
   console.log("[prerender] failing the build: a snapshot pointing at a missing bundle means no JS at all.");
   process.exit(1);
 }
+
+// ── 2b. Inline critical CSS on the fully rendered snapshots ----------------
+// The snapshots contain the complete page markup, so Beasties can compute the
+// CSS those elements actually use, inline it, and load the full stylesheet
+// without blocking first paint (media="print" swap + <noscript> fallback).
+// Shell pages (empty #root) are deliberately skipped: their critical CSS would
+// be empty, so the full stylesheet must stay render-blocking there to avoid a
+// flash of unstyled content.
+const beasties = new Beasties({
+  path: distPublic,
+  publicPath: "/",
+  preload: "media",
+  noscriptFallback: true,
+  inlineFonts: false,
+  preloadFonts: false,
+  pruneSource: false,
+  reduceInlineStyles: false,
+  mergeStylesheets: true,
+  compress: true,
+  logLevel: "warn",
+});
+let criticalDone = 0;
+for (const file of snapshotFiles) {
+  const html = readFileSync(file, "utf8");
+  if (!/<link rel="stylesheet"[^>]*href="\/assets\//.test(html)) continue;
+  if (html.includes("data-beasties-container") || /media="print" onload=/.test(html)) continue;
+  writeFileSync(file, await beasties.process(html));
+  criticalDone++;
+}
+console.log(`[prerender] critical CSS inlined in ${criticalDone} snapshot(s)`);
 
 // ── 3. Serve the pre-rendered homepage at / ---------------------------------
 const shell = join(distPublic, "index.html");

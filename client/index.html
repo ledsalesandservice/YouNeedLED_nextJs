@@ -19,21 +19,34 @@
       }, true);
     </script>
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-NCL85SR8HE"></script>
-    <script>
+    <!-- Google tag (gtag.js) — the dataLayer + gtag() stub is defined right away so
+         any event queues from the first moment; the 198 KB library itself is only
+         fetched after the page has loaded and the browser is idle, so it never
+         competes with the hero image or the app bundle. -->
+    <script id="ynled-gtag">
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-NCL85SR8HE');
+      (function () {
+        function inject() {
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-NCL85SR8HE';
+          document.head.appendChild(s);
+        }
+        function later() {
+          if ('requestIdleCallback' in window) requestIdleCallback(inject, { timeout: 3000 });
+          else setTimeout(inject, 1500);
+        }
+        if (document.readyState === 'complete') later();
+        else window.addEventListener('load', later, { once: true });
+      })();
     </script>
 
-    <link rel="dns-prefetch" href="//www.googletagmanager.com" />
-    <link rel="dns-prefetch" href="//www.google-analytics.com" />
+    <!-- CloudFront hosts the hero image on several inner pages; a DNS lookup hint is
+         enough (a full preconnect was flagged unused on the homepage). -->
     <link rel="dns-prefetch" href="//d2xsxph8kpxj0f.cloudfront.net" />
-    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
-    <link rel="preconnect" href="https://www.google-analytics.com" crossorigin />
-    <link rel="preconnect" href="https://d2xsxph8kpxj0f.cloudfront.net" crossorigin />
 
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no" />
@@ -263,7 +276,7 @@
 
     <!-- Preload hero image for faster LCP — fetchpriority tells browser to load this first -->
     <link rel="preload" as="image" href="/hero-main-800w.webp" type="image/webp"
-      imagesrcset="/hero-main-400w.webp 400w, /hero-main-800w.webp 800w, /hero-main-1200w.webp 1200w, /hero-main-1920w.webp 1920w"
+      imagesrcset="/hero-main-400w.webp 400w, /hero-main-800w.webp 800w, /hero-main-1200w.webp 1200w, /hero-main-1400w.webp 1400w, /hero-main-1920w.webp 1920w"
       imagesizes="100vw"
       fetchpriority="high"
     />
@@ -272,27 +285,9 @@
     <link rel="preload" as="font" type="font/woff2" href="/fonts/plus-jakarta-sans-400-normal.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-400-normal.woff2" crossorigin />
 
-    <!-- Google Tag Manager — deferred to avoid blocking initial render -->
-    <!-- GTM loads after page is interactive to prevent 161ms main-thread block -->
-    <script>
-      window.addEventListener('load', function() {
-        setTimeout(function() {
-          (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-          new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-          j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-          'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-          })(window,document,'script','dataLayer','GTM-EDHKYQ24V7');
-        }, 2000);
-      });
-    </script>
-
   </head>
 
   <body>
-    <!-- Google Tag Manager (noscript fallback) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-EDHKYQ24V7"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-
     <div id="root"></div>
     <!-- Static image references for SEO crawlers and performance scanners that don't execute JS -->
     <!-- Uses locally-hosted WebP images (no external Unsplash dependencies) -->

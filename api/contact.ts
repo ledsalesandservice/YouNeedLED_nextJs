@@ -7,16 +7,23 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   const { name, email, phone, service, message } = req.body as Record<string, string>;
+  // Which page/form the lead came from (e.g. "cameras", "phone-systems").
+  // Optional — the React /contact form doesn't send it. Sanitised to a short slug.
+  const rawFormId = (req.body as Record<string, unknown>)?.form_id;
+  const formId =
+    typeof rawFormId === "string" && /^[a-z0-9-]{1,40}$/.test(rawFormId) ? rawFormId : undefined;
 
   if (!name || !email || !message) {
     return res.status(400).json({ error: "Missing required fields" });
   }
 
   const resendApiKey = process.env.RESEND_API_KEY;
-  // Contact form leads go to the monitored Gmail (youneedled@gmail.com) so
-  // Hermes' email-monitor catches them within minutes and alerts Derek on
-  // WhatsApp. Override with CONTACT_TO_EMAIL in Vercel if needed.
-  const toEmail = process.env.CONTACT_TO_EMAIL || "youneedled@gmail.com";
+  // Primary recipient: CONTACT_TO_EMAIL if set in Vercel, else the monitored
+  // Gmail (youneedled@gmail.com) that Hermes' email-monitor watches.
+  const primaryTo = process.env.CONTACT_TO_EMAIL || "youneedled@gmail.com";
+  // Leads also go to service@youneedled.com (Derek, Dec 2026). To revert,
+  // delete "service@youneedled.com" from this list.
+  const toEmail = Array.from(new Set([primaryTo, "service@youneedled.com"]));
   // Use verified sender domain once youneedled.com is verified in Resend dashboard.
   // Until then, onboarding@resend.dev works without domain verification.
   const fromEmail = process.env.CONTACT_FROM_EMAIL || "YouNeedLED Website <onboarding@resend.dev>";
@@ -36,12 +43,13 @@ Name:    ${name}
 Email:   ${email}
 Phone:   ${phone || "Not provided"}
 Service: ${service || "Not specified"}
+Form:    ${formId || "Not specified"}
 
 Message:
 ${message}
 `.trim();
 
-  const { error } = await resend.emails.send({
+  const { data, error } = await resend.emails.send({
     from: fromEmail,
     to: toEmail,
     replyTo: email,
@@ -57,9 +65,9 @@ ${message}
   // Request Quote form → LED CRM lead (auto-creates the client, de-dups on
   // email/name, pings Derek on WhatsApp). Must never make the website form
   // fail for the visitor, so errors are logged and swallowed.
-  await forwardLeadToCrm({ name, email, phone, service, message });
+  await forwardLeadToCrm({ name, email, phone, service, message, form_id: formId });
 
-  return res.status(200).json({ ok: true });
+  return res.status(200).json({ ok: true, id: data?.id });
 }
 
 async function forwardLeadToCrm(lead: Record<string, string | undefined>) {

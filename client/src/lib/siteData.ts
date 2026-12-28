@@ -46,7 +46,7 @@ export const IMAGES = {
 };
 
 export const IMAGE_SRCSETS = {
-  heroMain: "/hero-main-400w.webp 400w, /hero-main-800w.webp 800w, /hero-main-1200w.webp 1200w, /hero-main-1920w.webp 1920w",
+  heroMain: "/hero-main-400w.webp 400w, /hero-main-800w.webp 800w, /hero-main-1200w.webp 1200w, /hero-main-1400w.webp 1400w, /hero-main-1920w.webp 1920w",
   heroVoip: "/hero-voip-400w.webp 400w, /hero-voip-800w.webp 800w, /hero-voip-1200w.webp 1200w, /hero-voip-1920w.webp 1920w",
   heroCameras: "/hero-cameras-400w.webp 400w, /hero-cameras-800w.webp 800w, /hero-cameras-1200w.webp 1200w, /hero-cameras-1920w.webp 1920w",
   heroAiAgent: "/hero-ai-agent-400w.webp 400w, /hero-ai-agent-800w.webp 800w, /hero-ai-agent-1200w.webp 1200w, /hero-ai-agent-1920w.webp 1920w",

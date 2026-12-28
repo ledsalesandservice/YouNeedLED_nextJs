@@ -5,8 +5,7 @@
  */
 import { Link } from "wouter";
 import { SITE, IMAGES, IMAGE_SRCSETS, SERVICES, TESTIMONIALS, SERVICE_AREAS, CERTIFICATIONS } from "@/lib/siteData";
-import { ALL_LOCATIONS } from "@/lib/locationData";
-import { SERVICE_AREA_TOWNS } from "@/lib/serviceAreaData";
+import townPathsData from "@/lib/townPaths.generated.json";
 import { FEATURED_BLOG_POSTS } from "@/lib/blogPreviewData";
 import SEOHead from "@/components/SEOHead";
 import {
@@ -59,14 +58,9 @@ const iconMap: Record<string, React.ReactNode> = {
 // hand-written /service-areas/ pages win on any name collision (they're the
 // richer pages); ALL_LOCATIONS then fills in every other town with its
 // /locations/ page. Keys are normalized (trimmed, lowercased) for lookup.
-const TOWN_PATHS: Record<string, string> = {};
-for (const town of SERVICE_AREA_TOWNS) {
-  TOWN_PATHS[town.name.trim().toLowerCase()] = `/service-areas/${town.slug}`;
-}
-for (const loc of ALL_LOCATIONS) {
-  const key = loc.name.trim().toLowerCase();
-  if (!(key in TOWN_PATHS)) TOWN_PATHS[key] = `/locations/${loc.slug}`;
-}
+// The table is precomputed by scripts/generate-town-paths.ts at build time so
+// the homepage bundle doesn't carry the full location page copy (~1 MB).
+const TOWN_PATHS: Record<string, string> = townPathsData;
 function townPath(town: string): string | undefined {
   return TOWN_PATHS[town.trim().toLowerCase()];
 }
@@ -101,7 +95,7 @@ export default function Home() {
         <div className="absolute inset-0">
           <img
             src="/hero-main-1920w.webp"
-            srcSet="/hero-main-400w.webp 400w, /hero-main-800w.webp 800w, /hero-main-1200w.webp 1200w, /hero-main-1920w.webp 1920w"
+            srcSet="/hero-main-400w.webp 400w, /hero-main-800w.webp 800w, /hero-main-1200w.webp 1200w, /hero-main-1400w.webp 1400w, /hero-main-1920w.webp 1920w"
             sizes="100vw"
             alt="Modern commercial building with security systems"
             className="w-full h-full object-cover max-w-full"

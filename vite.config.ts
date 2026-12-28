@@ -160,7 +160,9 @@ export default defineConfig(({ command }) => {
   const plugins = [
     react(),
     tailwindcss(),
-    jsxLocPlugin(),
+    // Source-location attributes (data-loc="client/src/...") are a dev-only
+    // debugging aid; in production they bloat the bundle and leak file paths.
+    ...(isDevMode ? [jsxLocPlugin()] : []),
     // Manus runtime: only inject in dev to avoid 358 KB inline script in production
     ...(isDevMode ? [vitePluginManusRuntime(), vitePluginManusDebugCollector()] : []),
     // Pre-generate gzip and Brotli compressed assets at build time
@@ -190,7 +192,9 @@ export default defineConfig(({ command }) => {
           // Separate vendor bundle so it can be cached independently
           vendor: ["react", "react-dom"],
           router: ["wouter"],
-          ui: ["lucide-react", "framer-motion"],
+          // framer-motion only: lucide-react is tree-shaken per page instead, so
+          // the homepage no longer downloads icons used only on other pages.
+          ui: ["framer-motion"],
         },
       },
     },

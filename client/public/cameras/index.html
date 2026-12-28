@@ -1695,6 +1695,7 @@
                                 <svg class="icon" width="20" height="20" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
                                 SCHEDULE MY FREE ASSESSMENT
                             </button>
+                            <p id="cam-form-error" role="alert" style="display:none;margin-top:12px;text-align:center;color:var(--red-400);font-size:0.875rem;">Sorry, we couldn't send your request. Please try again or call us at <a href="tel:+16093350123" style="color:var(--amber-500);font-weight:600;">609-335-0123</a>.</p>
                             <p class="form-trust">NJ DCA Licensed #34BF00056900 | Fully Insured | Serving South Jersey &amp; Philadelphia</p>
                         </form>
                     </div>
@@ -1827,20 +1828,48 @@
             var data = {};
             formData.forEach(function(value, key) { data[key] = value; });
 
-            // Log form data (replace with actual endpoint)
-            console.log('Lead form submitted:', data);
+            var errorEl = document.getElementById('cam-form-error');
+            var submitBtn = form.querySelector('button[type="submit"]');
+            if (submitBtn.disabled) return;
+            errorEl.style.display = 'none';
+            submitBtn.disabled = true;
 
-            // Fire Facebook Pixel Lead event if pixel is active
-            if (typeof fbq === 'function') {
-                fbq('track', 'Lead', {
-                    content_name: 'Security Camera Assessment',
-                    content_category: data.propertyType
-                });
-            }
+            // Same field names as the React /contact form, so /api/contact and
+            // the CRM forward handle it unchanged. Extra page fields go in the message.
+            var payload = {
+                name: data.name,
+                email: data.email,
+                phone: data.phone,
+                service: 'cameras',
+                form_id: 'cameras',
+                message: 'Property type: ' + (data.propertyType || 'Not specified') +
+                    '\nZip code: ' + (data.zipCode || 'Not provided') +
+                    '\n\n' + (data.message ? data.message : '(No message provided)')
+            };
 
-            // Show success state
-            document.getElementById('form-content').style.display = 'none';
-            document.getElementById('form-success').style.display = 'block';
+            fetch('/api/contact', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            }).then(function(res) {
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+
+                // Fire Facebook Pixel Lead event if pixel is active
+                if (typeof fbq === 'function') {
+                    fbq('track', 'Lead', {
+                        content_name: 'Security Camera Assessment',
+                        content_category: data.propertyType
+                    });
+                }
+
+                // Show success state
+                document.getElementById('form-content').style.display = 'none';
+                document.getElementById('form-success').style.display = 'block';
+            }).catch(function() {
+                // Keep everything the visitor typed; just show the error + phone.
+                errorEl.style.display = 'block';
+                submitBtn.disabled = false;
+            });
         }
 
         // Mobile comparison cards (generated from JS to keep HTML lighter)

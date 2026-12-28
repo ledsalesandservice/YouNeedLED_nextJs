@@ -817,6 +817,7 @@ button{cursor:pointer;border:none;background:none}
                   <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.81a16 16 0 0 0 6.29 6.29l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                   Get My Free Consultation
                 </button>
+                <p id="ps-form-error" role="alert" style="display:none;margin-top:.75rem;text-align:center;color:var(--red);font-size:.875rem">Sorry, we couldn't send your request. Please try again or call us at <a href="tel:+16093350123" style="color:var(--amber);font-weight:600">609-335-0123</a>.</p>
                 <div class="form-disclaimer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Your information is secure and will never be shared.</div>
               </form>
             </div>
@@ -944,20 +945,48 @@ button{cursor:pointer;border:none;background:none}
     var obj = {};
     data.forEach(function(val, key) { obj[key] = val; });
 
-    // Log form data (replace with actual endpoint)
-    console.log('LEDConnect Lead Form Submission:', JSON.stringify(obj, null, 2));
+    var errorEl = document.getElementById('ps-form-error');
+    var submitBtn = form.querySelector('button[type="submit"]');
+    if (submitBtn.disabled) return false;
+    errorEl.style.display = 'none';
+    submitBtn.disabled = true;
 
-    // Fire Facebook Pixel Lead event if available
-    if (typeof fbq === 'function') {
-      fbq('track', 'Lead', {
-        content_name: 'LEDConnect Phone System Consultation',
-        content_category: 'VoIP',
-      });
-    }
+    // Same field names as the React /contact form, so /api/contact and the
+    // CRM forward handle it unchanged. Extra page fields go in the message.
+    var payload = {
+      name: obj.contact_name,
+      email: obj.email,
+      phone: obj.phone,
+      service: 'voip',
+      form_id: 'phone-systems',
+      message: 'Business name: ' + (obj.business_name || 'Not provided') +
+        '\nNumber of employees: ' + (obj.employees || 'Not specified') +
+        '\nCurrent phone provider: ' + (obj.current_provider || 'Not specified')
+    };
 
-    // Show success state
-    document.getElementById('formFieldsWrap').classList.add('hide');
-    document.getElementById('formSuccess').classList.add('show');
+    fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function(res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+
+      // Fire Facebook Pixel Lead event if available
+      if (typeof fbq === 'function') {
+        fbq('track', 'Lead', {
+          content_name: 'LEDConnect Phone System Consultation',
+          content_category: 'VoIP',
+        });
+      }
+
+      // Show success state
+      document.getElementById('formFieldsWrap').classList.add('hide');
+      document.getElementById('formSuccess').classList.add('show');
+    }).catch(function() {
+      // Keep everything the visitor typed; just show the error + phone.
+      errorEl.style.display = 'block';
+      submitBtn.disabled = false;
+    });
     return false;
   };
 
